@@ -11,6 +11,11 @@ INFS 2042 Project Studio Project
 - Wallace Tamangani
 - Wei Zhu
 
+## Requirements
+
+- Visual Studio
+- Microsoft SQL Server Express
+
 ## Development
 
 1. Copy `appsettings.Development.example.json` to `appsettings.Development.json` under `RestaurantApp`.
