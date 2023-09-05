@@ -9,5 +9,7 @@ public class ApplicationDbContext : IdentityDbContext
         : base(options)
     {
     }
+
+    public DbSet<RestaurantApp.Models.Booking> Booking { get; set; }
 }
 
