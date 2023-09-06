@@ -1,0 +1,31 @@
+﻿.hero {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.hero img {
+    object-fit: cover;
+}
+
+.menu {
+    padding: 120px 0;
+}
+
+.menu h2 {
+    margin-bottom: 56px;
+}
+
+.menu ul {
+    list-style-position: inside;
+    margin: 0;
+    padding: 0;
+}
+
+.booking {
+    margin-top: 48px
+}
+
+.footer {
+    padding: 80px 0 120px 0;
+}
