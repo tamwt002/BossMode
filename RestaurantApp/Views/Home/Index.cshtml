@@ -2,23 +2,37 @@
     ViewData["Title"] = "Home";
 }
 
-
+<div class="accordion-body">
 <div class="text-center p-5 m-5 justify-content-center">
     <p class="pt-5">Welcome to</p>
-    <h1>Soylent Green Ventures</h1>
+    <h1 class="shadow-sm">Soylent Green Ventures</h1>
 </div>
 
-<div class="container p-5 justify-content-center">
-    <div class="row">
-        <div class="col-md-4">
-            <a href="Home/LaOeste"><img src="img/LaOeste.png" height="250" width="400" alt="Image 1"></a>
+<div class="container brand-logos">
+        <div class="row text-center">
+        <div class="col-md-4 ml-3">
+            <a href="Home/LaOeste"><img src="img/LaOeste.png" class="img-fluid" height="250" width="400" alt="Image 1"></a>
+            <a href="/Home/LaOeste" class="btn btn-light">BOOK A TABLE</a>
         </div>
-        <div class="col-md-4">
-            <a href="/Home/BambooLeaf"><img src="img/BambooLeaf.png" height="250" width="400" alt="Image 2"></a>
+        <div class="col-md-4 ml-3">
+            <a href="/Home/BambooLeaf"><img src="img/BambooLeaf.png" class="img-fluid" height="250" width="400" alt="Image 2"></a>
+            <a href="/Home/LaOeste" class="btn btn-light">BOOK A TABLE</a>
         </div>
-        <div class="col-md-4">
-            <a href="/Home/Mexikana"><img src="/img/Mexikana (1).png" height="250" width="400" alt="Mexikana Logo"></a>
-
+        <div class="col-md-4 ml-3">
+            <a href="/Home/Mexikana"><img src="/img/Mexikana (1).png" class="img-fluid" height="250" width="400" alt="Mexikana Logo"></a>
+            <a href="/Home/LaOeste" class="btn btn-light">BOOK A TABLE</a>
         </div>
     </div>
+</div>
+
+<div class="footer text-center" style="margin-top: 200px;">
+    <p>
+        &copy;
+        <script>
+            document.write(new Date().getFullYear())
+        </script>
+        Soylent Green Ventures | ABN 00 111 222
+    </p>
+    </p>
+</div>
 </div>
