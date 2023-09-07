@@ -8,7 +8,7 @@
 .hero {
     position: relative;
     overflow: hidden;
-    min-height: calc(100vh - 56px);
+    min-height: 100vh;
 }
 
 .hero img {
