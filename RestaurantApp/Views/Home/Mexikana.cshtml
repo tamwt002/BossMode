@@ -3,134 +3,106 @@
     ViewData["Title"] = "Mexikana"; 
 }
 
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=0"/>
-        <title>Mexikana Landing Page</title>
-        <link href="~/css/Mexikana.css" rel="stylesheet"/>
-    </head>
-    <body>
-        <header>
-            <nav class="navbar navbar-expand">
-                <div class="container-fluid">
-                    <div class="navbar-collapse collapse d-sm-inline-flex">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="/">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#menu">Banquets</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#contact">Contact</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#about">About</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-        </header>
-        <section class="hero">
-            <div class="hero jarallax d-flex justify-content-center align-items-center" data-jarallax>
-                <div class="banner mx-auto text-center">
-                    <img src="~/img/MexikanaLogo1.png" width="480" />
-                </div>
+<header>
+    <nav class="navbar navbar-expand">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#menu">Banquets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#about">About</a>
+                    </li>
+                </ul>
             </div>
-        </section>
+        </div>
+    </nav>
+</header>
+<section>
+    <div class="hero d-flex justify-content-center align-items-center">
+        <div class="banner mx-auto text-center">
+            <img src="~/img/MexikanaLogo1.png" width="480" />
+        </div>
+    </div>
+</section>
 
-        <section id="menu" class="menu">
-            <h2>House Banquets</h2>
-            <br/>
-            <div class="container d-flex justify-content-lg-around">
-                <div class="menu-item">
-                    <h3>Papas Fritas </h3>
-                    <ul>
-                        <li>Potatoes</li>
-                        <li>Zucchini</li>
-                        <li>Spicy Chicken</li>
-                        <li>Fresh Herbs</li>
-                    </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Korean Fried Chicken Tacos</h3>
-                    <ul>
-                        <li>Chicken</li>
-                        <li>Korean Sauce</li>
-                        <li>Dill</li>
-                        <li>Capsicum</li>
-                    </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Smokey Chicken</h3>
-                       <ul>
-                            <li>Chicken</li>
-                            <li>Potatoes</li>
-                            <li>Mexican Beans</li>
-                            <li>Carrot</li>
-                       </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Taquitos Dorados</h3>
-                       <ul>
-                            <li>Baby Spinach</li>
-                            <li>Crumbed Feta</li>
-                            <li>Italain Sausage</li>
-                            <li>Fresh Herbs</li>
-                        </ul>
-                </div> <div class="menu-item">
-                    <h3>Nachos</h3>
-                       <ul>
-                            <li>Corn Chips</li>
-                            <li>Ground Beef</li>
-                            <li>Various Spices</li>
-                            <li>Mexican Beans</li>
-                        </ul>
-                </div>
-            </div>
-        </section>
+<section id="menu" class="menu bg-body-tertiary text-black">
+    <h2>House Banquets</h2>
+    <br/>
+    <div class="container d-flex justify-content-lg-around">
+        <div class="menu-item text-black">
+            <h3>Papas Fritas </h3>
+            <ul>
+                <li>Potatoes</li>
+                <li>Zucchini</li>
+                <li>Spicy Chicken</li>
+                <li>Fresh Herbs</li>
+            </ul>
+        </div>
+        <div class="menu-item text-black">
+            <h3>Smokey Chicken</h3>
+                <ul>
+                    <li>Chicken</li>
+                    <li>Potatoes</li>
+                    <li>Mexican Beans</li>
+                    <li>Carrot</li>
+                </ul>
+        </div>
+        <div class="menu-item text-black">
+            <h3>Taquitos Dorados</h3>
+                <ul>
+                    <li>Baby Spinach</li>
+                    <li>Crumbed Feta</li>
+                    <li>Italain Sausage</li>
+                    <li>Fresh Herbs</li>
+                </ul>
+        </div> <div class="menu-item text-black">
+            <h3>Nachos</h3>
+                <ul>
+                    <li>Corn Chips</li>
+                    <li>Ground Beef</li>
+                    <li>Various Spices</li>
+                    <li>Mexican Beans</li>
+                </ul>
+        </div>
+    </div>
+    <p class="text-center mt-4">
+        <button class="booking btn btn-success btn-lg">MAKE A BOOKING</button>
+    </p>
+</section>
 
-         <section id="about" class="about">
-            <h2>About us</h2>
+<footer id="contact">
+    <div class="container d-flex justify-content-md-evenly">
+        <div>
+            <h4>Location</h4>
+            <p>40 Fullarton Rd, Norwood</p>
+            <p>Open Monday to Sunday</p>
+            <p>17:00pm - 23:00pm</p>
+            <p>&copy; Mexicana</p>
+        </div>
+        <div>
+            <h4>Contact Details</h4>
+            <p>Email: mexika@mexikana.com </p>
+            <p>Phone: 000000000000</p>
+        </div>
+        <div>
+            <h4>Sittings</h4>
             <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
-                Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
-                when an unknown printer took a galley of type and scrambled it to make a type 
-                specimen book. It has survived not only five centuries, but also the leap into 
-                electronic typesetting, remaining essentially unchanged. It was popularised in the 
-                1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more 
-                recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+                First Dinner: 5pm - 7pm
+                <br/>
+                Second Dinner: 7pm - 9pm
+                <br/>
+                Last Dinner: 9pm - 11pm
             </p>
-        </section>
+        </div>
+    </div>
+</footer>
+   
 
-        <footer id="contact">
-            <div class="container d-flex justify-content-md-evenly">
-                <div>
-                    <h4>Location</h4>
-                    <p>40 Fullarton Rd, Norwood</p>
-                    <p>Open Monday to Sunday</p>
-                    <p>17:00pm - 23:00pm</p>
-                    <p>&copy; Mexicana</p>
-                </div>
-                <div>
-                    <h4>Contact Details</h4>
-                    <p>Email: mexika@mexikana.com </p>
-                    <p>Phone: 000000000000</p>
-                </div>
-                <div>
-                    <h4>Sittings</h4>
-                    <p>
-                        First Dinner: 5pm - 7pm
-                        <br/>
-                        Second Dinner: 7pm - 9pm
-                        <br/>
-                        Last Dinner: 9pm - 11pm
-                    </p>
-                </div>
-            </div>
-        </footer>
-    </body>
-</html>
