@@ -13,10 +13,14 @@ body {
     color: #fff;
 }
 
-header{
+header {
     background-color: rgba(0,0,0,0.5);
     color: #fff;
     padding: 10px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
 }
 
 nav ul {
