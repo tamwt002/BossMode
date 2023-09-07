@@ -30,7 +30,12 @@ html {
 
 body {
     margin-bottom: 60px;
-    
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-color: transparent transparent;
+}
+body::-webkit-scrollbar {
+    width: 0em;
 }
 
 .brand-logos img {
@@ -53,3 +58,8 @@ body {
 .brand-logos pink-button {
     background-color: #FFE5E5;
 }
+
+
+
+
+   

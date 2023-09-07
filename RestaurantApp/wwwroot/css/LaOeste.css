@@ -42,5 +42,15 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    padding-right: 190px;
+    padding-right: 210px;
+}
+
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-color: transparent transparent;
+}
+
+body::-webkit-scrollbar {
+    width: 0em;
 }

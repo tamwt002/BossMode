@@ -3,127 +3,114 @@
     ViewData["Title"] = "Mexikana"; 
 }
 
-<!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=0"/>
-        <title>Mexikana Landing Page</title>
-        <link href="~/css/Mexikana.css" rel="stylesheet"/>
-    </head>
-    <body>
-        <header>
-            <nav class="navbar navbar-expand">
-                <div class="container-fluid">
-                    <div class="navbar-collapse collapse d-sm-inline-flex">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="/">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#menu">Banquets</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#contact">Contact</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="#about">About</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav>
-        </header>
-        <section class="hero">
-            <a href="#" class="btn btn-danger"> Menu </a>
-            <br/>
-            <br/>
-            <br/>
-            <h1>Mexikana</h1>
-            <p>Korean Mexican fusion for the hipsters.</p>
-        </section>
-
-        <section id="menu" class="menu">
-            <h2>House Banquets</h2>
-            <br/>
-            <div class="container d-flex justify-content-lg-around">
-                <div class="menu-item">
-                    <h3>Papas Fritas </h3>
-                    <ul>
-                        <li>Potatoes</li>
-                        <li>Zucchini</li>
-                        <li>Spicy Chicken</li>
-                        <li>Fresh Herbs</li>
-                    </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Korean Fried Chicken Tacos</h3>
-                    <ul>
-                        <li>Chicken</li>
-                        <li>Korean Sauce</li>
-                        <li>Dill</li>
-                        <li>Capsicum</li>
-                    </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Smokey Chicken</h3>
-                       <ul>
-                            <li>Chicken</li>
-                            <li>Potatoes</li>
-                            <li>Mexican Beans</li>
-                            <li>Carrot</li>
-                       </ul>
-                </div>
-                <div class="menu-item">
-                    <h3>Taquitos Dorados</h3>
-                       <ul>
-                            <li>Baby Spinach</li>
-                            <li>Crumbed Feta</li>
-                            <li>Italain Sausage</li>
-                            <li>Fresh Herbs</li>
-                        </ul>
-                </div> <div class="menu-item">
-                    <h3>Nachos</h3>
-                       <ul>
-                            <li>Corn Chips</li>
-                            <li>Ground Beef</li>
-                            <li>Various Spices</li>
-                            <li>Mexican Beans</li>
-                        </ul>
-                </div>
+<header>
+    <nav class="navbar navbar-expand">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#menu">Banquets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#about">About</a>
+                    </li>
+                </ul>
             </div>
-        </section>
+        </div>
+    </nav>
+</header>
+<section>
+    <div class="hero d-flex justify-content-center align-items-center">
+        <div class="banner mx-auto text-center">
+            <img src="~/img/MexikanaLogo1.png" width="480" />
+        </div>
+    </div>
+</section>
 
-         <section id="about" class="about">
-            <h2>About us</h2>
-            <p>Deliciously Different, Deliciously Mexican</p>
-        </section>
+<section id="menu" class="menu bg-body-tertiary text-black">
+    <h2>House Banquets</h2>
+    <br/>
+    <div class="container d-flex justify-content-lg-around">
+        <div class="menu-item text-black">
+            <h3>Papas Fritas </h3>
+            <ul>
+                <li>Potatoes</li>
+                <li>Zucchini</li>
+                <li>Spicy Chicken</li>
+                <li>Fresh Herbs</li>
+            </ul>
+        </div>
+        <div class="menu-item text-black">
+            <h3>Smokey Chicken</h3>
+                <ul>
+                    <li>Chicken</li>
+                    <li>Potatoes</li>
+                    <li>Mexican Beans</li>
+                    <li>Carrot</li>
+                </ul>
+        </div>
+        <div class="menu-item text-black">
+            <h3>Taquitos Dorados</h3>
+                <ul>
+                    <li>Baby Spinach</li>
+                    <li>Crumbed Feta</li>
+                    <li>Italain Sausage</li>
+                    <li>Fresh Herbs</li>
+                </ul>
+        </div> <div class="menu-item text-black">
+            <h3>Nachos</h3>
+                <ul>
+                    <li>Corn Chips</li>
+                    <li>Ground Beef</li>
+                    <li>Various Spices</li>
+                    <li>Mexican Beans</li>
+                </ul>
+        </div>
+    </div>
+    <p class="text-center mt-4">
+        <button class="booking btn btn-success btn-lg">MAKE A BOOKING</button>
+    </p>
+</section>
 
-        <footer id="contact">
-            <div class="container d-flex justify-content-md-evenly">
-                <div>
-                    <h4>Location</h4>
-                    <p>40 Fullarton Rd, Norwood</p>
-                    <p>Open Monday to Sunday</p>
-                    <p>17:00pm - 23:00pm</p>
-                    <p>&copy; Mexicana</p>
-                </div>
-                <div>
-                    <h4>Contact Details</h4>
-                    <p>Email: mexika@mexikana.com </p>
-                    <p>Phone: 000000000000</p>
-                </div>
-                <div>
-                    <h4>Sittings</h4>
-                    <p>
-                        First Dinner: 5pm - 7pm
-                        <br/>
-                        Second Dinner: 7pm - 9pm
-                        <br/>
-                        Last Dinner: 9pm - 11pm
-                    </p>
-                </div>
-            </div>
-        </footer>
-    </body>
-</html>
+<footer id="contact">
+    <div class="container d-flex justify-content-md-evenly">
+        <div>
+            <h4>Opening Times</h4>
+            <p>Open Monday to Sunday</p>
+            <p>17:00pm - 23:00pm</p>
+            <p>&copy; Mexicana</p>
+        </div>
+        <div>
+            <h4>Contact Details</h4>
+            <p>Email: mexika@mexikana.com </p>
+            <p>Phone: 000000000000</p>
+        </div>
+        <div>
+            <h4>Sittings</h4>
+            <p>
+                First Dinner: 5pm - 7pm
+                <br/>
+                Second Dinner: 7pm - 9pm
+                <br/>
+                Last Dinner: 9pm - 11pm
+            </p>
+        </div>
+        <div>
+            <h3>Address</h3>
+            <p>
+             40 Fullarton Rd, Norwood
+            </p>
+            <p>
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.521788676902!2d138.6206732107455!3d-34.91844857407365!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0c948b9409d73%3A0x1da6766f371c9c17!2s40%20Fullarton%20Rd%2C%20Norwood%20SA%205067!5e0!3m2!1sen!2sau!4v1694065736773!5m2!1sen!2sau" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+           </p>
+         </div>
+    </div>
+</footer>
+   
+
