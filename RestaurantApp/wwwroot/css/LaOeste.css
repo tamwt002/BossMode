@@ -36,3 +36,11 @@
 .footer {
     padding: 80px 0 120px 0;
 }
+
+.center-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding-right: 190px;
+}
