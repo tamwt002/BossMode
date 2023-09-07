@@ -5,12 +5,12 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-image: url('../img/mexicanaback.png');
     background-size: cover;
     background-attachment: fixed;
-    background-repeat: no-repeat;
     background-position: center center;
     color: #fff;
+    background-image: linear-gradient(rgba(38, 58, 41, 0.65), rgba(38, 58, 41, 0.65)), url('../img/mexicanaback.png');
+    background-repeat: no-repeat;
 }
 
 header {
