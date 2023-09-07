@@ -1,4 +1,11 @@
-﻿.hero {
+﻿header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.hero {
     position: relative;
     overflow: hidden;
     min-height: calc(100vh - 56px);
