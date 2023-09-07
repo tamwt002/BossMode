@@ -1,6 +1,114 @@
-﻿@page
-@{
-    Layout = "_Restaurant";
+﻿@{
+    Layout = "_BambooLeaf";
+
+    ViewData["Title"] = "BAMBOOLEAF RESTAURANT";
 }
 
-<h1>Bamboo Leaf</h1>
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light box-shadow bg-black">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#menu">Banquets</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="hero jarallax d-flex justify-content-center align-items-center" data-jarallax>
+    <img class="jarallax-img" src="/img/bambooleaf-bg.jpeg" />
+
+    <div class="banner mx-auto text-center mt-6">
+        <img src="/img/bambooleaf-logo.png" width="480" />
+        <p class="text-white mt-3">
+            Modern Asian Fusion in the heart of Adelaide.
+        </p>
+        <p class="text-center mt-4">
+            <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+        </p>
+    </div>
+</div>
+
+<section id="menu" class="menu bg-body-tertiary">
+    <h2 class="text-center">Banquets</h2>
+    <div class="container d-flex justify-content-evenly ">
+        <div>
+            <h3>
+                Share Banquet $55PP
+            </h3>
+            <div>(min 4 people)</div>
+            <ul>
+                <li>Satay Chicken</li>
+                <li>Steam prawn dumplings</li>
+                <li>S+P Squid</li>
+                <li>Roast Pork</li>
+                <li>Sticky pork</li>
+                <li>Asian green</li>
+            </ul>
+        </div>
+    
+        <div>
+            <h3>
+                Feast Banquet $70PP
+            </h3>
+    
+            <div>(min 4 people)</div>
+    
+            <ul>
+                <li>Crispy beef</li>
+                <li>Satay chicken</li>
+                <li>S+P Eggplant</li>
+                <li>Crying Tiger Salad</li>
+                <li>Steam prawn dumplings</li>
+                <li>Ribs</li>
+                <li>Barramundi curry</li>
+            </ul>
+        </div>
+    </div>
+
+    <p class="text-center mt-4">
+        <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+    </p>
+</section>
+
+
+<footer id="contact" class="footer bg-dark text-white">
+    <div class="container d-flex justify-content-evenly">
+        <div>
+            <h3>Address</h3>
+            <p>
+                25 Gouger Street Adelaide
+            </p>
+        </div>
+
+        <div>
+            <h3>Open</h3>
+            <p>
+                Tuesdays to Sundays
+            </p>
+        </div>
+
+        <div>
+            <h3>
+                Sittings
+            </h3>
+            <p>
+                Lunchtime 12-2PM
+                <br/>
+                First dinner 5-7PM
+                <br/>
+                Second dinner 7-9PM
+            </p>
+        </div>
+    </div>
+</footer>
+
