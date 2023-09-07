@@ -29,3 +29,17 @@
 .footer {
     padding: 80px 0 120px 0;
 }
+
+.dishes {
+    padding: 120px 0;
+}
+
+.dishes img {
+    width: 360px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.dishes h2 {
+    margin-bottom: 56px;
+}
