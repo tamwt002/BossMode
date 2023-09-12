@@ -36,7 +36,9 @@
             Modern Asian Fusion in the heart of Adelaide.
         </p>
         <p class="text-center mt-4">
-            <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+            <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="1" class="booking btn btn-primary btn-lg">
+                MAKE A BOOKING
+            </a>
         </p>
     </div>
 </div>
@@ -70,14 +72,14 @@
                 <li>Asian green</li>
             </ul>
         </div>
-    
+
         <div>
             <h3>
                 Feast Banquet $70PP
             </h3>
-    
+
             <div>(min 4 people)</div>
-    
+
             <ul>
                 <li>Crispy beef</li>
                 <li>Satay chicken</li>
@@ -91,7 +93,9 @@
     </div>
 
     <p class="text-center mt-4">
-        <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+        <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="1" class="booking btn btn-primary btn-lg">
+            MAKE A BOOKING
+        </a>
     </p>
 </section>
 
