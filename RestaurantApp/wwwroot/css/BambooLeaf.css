@@ -5,6 +5,7 @@
     z-index: 100;
 }
 
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -58,4 +59,15 @@ body {
 }
 body::-webkit-scrollbar {
     width: 0em;
+}
+.imgText a{
+    text-decoration: underline;
+    color:black;
+}
+.imgHover{
+    display:none;
+}
+.imgText:hover ~ .imgHover{
+    display: block;
+    position:absolute;
 }
