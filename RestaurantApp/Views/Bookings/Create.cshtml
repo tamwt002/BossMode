@@ -4,12 +4,24 @@
     ViewData["Title"] = "Create";
 }
 
-<h1>Make A Booking</h1>
+<h1 class="text-center">Make A Booking</h1>
 
 <hr />
-<div class="row">
-    <div class="col-md-4">
+<div class="row justify-content-center py-4">
+    <div class="col-md-6">
         <form asp-action="Create">
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Date
+            </h4>
+            <div class="mb-4">
+                <label asp-for="DateTime" class="control-label"></label>
+                <input asp-for="DateTime" class="form-control" />
+                <span asp-validation-for="DateTime" class="text-danger"></span>
+            </div>
+
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Yor Information
+            </h4>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-4">
                 <label asp-for="FirstName" class="control-label"></label>
@@ -20,11 +32,6 @@
                 <label asp-for="LastName" class="control-label"></label>
                 <input asp-for="LastName" class="form-control" />
                 <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="DateTime" class="control-label"></label>
-                <input asp-for="DateTime" class="form-control" />
-                <span asp-validation-for="DateTime" class="text-danger"></span>
             </div>
             <div class="mb-4">
                 <label asp-for="Phone" class="control-label"></label>
@@ -43,8 +50,28 @@
             </div>
             <div class="mb-4">
                 <label asp-for="RestaurantId" class="control-label"></label>
-                <select asp-for="RestaurantId" class ="form-control" asp-items="ViewBag.RestaurantId"></select>
+                <select asp-for="RestaurantId" class="form-control" asp-items="ViewBag.RestaurantId"></select>
             </div>
+
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Payment
+            </h4>
+
+            <div class="mb-4">
+                <label for="CardNo" class="control-label">Card Number</label>
+                <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
+            </div>
+
+            <div class="mb-4">
+                <label for="ExpireDate" class="control-label">Expire Date</label>
+                <input class="form-control" id="ExpireDate" type="text" placeholder="xx/xx" />
+            </div>
+
+            <div class="mb-4">
+                <label for="CVV" class="control-label">CVV/CVC</label>
+                <input class="form-control" id="CVV" type="text" />
+            </div>
+
             <div class="mb-4">
                 <input type="submit" value="Submit" class="btn btn-primary" />
             </div>
