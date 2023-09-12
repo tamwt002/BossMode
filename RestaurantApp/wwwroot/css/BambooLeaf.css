@@ -5,6 +5,11 @@
     z-index: 100;
 }
 
+.right-nav{
+    display: flex;
+    justify-content: right;
+    align-items: right;
+}
 
 .hero {
     position: relative;
