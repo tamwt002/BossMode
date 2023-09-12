@@ -92,5 +92,10 @@ footer{
     background-color: #333;
 }
 
+.right-nav {
+    display: flex;
+    justify-content: right;
+}
+
 
 
