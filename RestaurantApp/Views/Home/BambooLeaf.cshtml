@@ -8,7 +8,7 @@
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light box-shadow bg-black">
         <div class="container-fluid">
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
+                <ul class="navbar-nav flex-grow-1 right-nav">
                     <li class="nav-item">
                         <a class="nav-link text-white" href="/">Home</a>
                     </li>
@@ -22,6 +22,7 @@
                         <a class="nav-link text-white" href="#contact">Contact</a>
                     </li>
                 </ul>
+                <partial name="_LoginPartial.white" />
             </div>
         </div>
     </nav>
@@ -36,7 +37,9 @@
             Modern Asian Fusion in the heart of Adelaide.
         </p>
         <p class="text-center mt-4">
-            <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+            <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="1" class="booking btn btn-primary btn-lg">
+                MAKE A BOOKING
+            </a>
         </p>
     </div>
 </div>
@@ -60,7 +63,9 @@
             </h3>
             <div>(min 4 people)</div>
             <ul>
-                <li>Satay Chicken</li>
+                <li><span class="imgText"><a href="/img/bambooleaf-dish1.jpeg" target="_blank">Satay Chicken </a></span><span class="imgHover"><img src="/img/bambooleaf-dish1.jpeg" width="300"/>
+                </span>
+                </li>
                 <li>Steam prawn dumplings</li>
                 <li>S+P Squid</li>
                 <li>Roast Pork</li>
@@ -68,14 +73,14 @@
                 <li>Asian green</li>
             </ul>
         </div>
-    
+
         <div>
             <h3>
                 Feast Banquet $70PP
             </h3>
-    
+
             <div>(min 4 people)</div>
-    
+
             <ul>
                 <li>Crispy beef</li>
                 <li>Satay chicken</li>
@@ -89,7 +94,9 @@
     </div>
 
     <p class="text-center mt-4">
-        <button class="booking btn btn-primary btn-lg">MAKE A BOOKING</button>
+        <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="1" class="booking btn btn-primary btn-lg">
+            MAKE A BOOKING
+        </a>
     </p>
 </section>
 

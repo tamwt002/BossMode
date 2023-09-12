@@ -5,6 +5,11 @@
     z-index: 100;
 }
 
+.right-nav{
+    display: flex;
+    justify-content: right;
+}
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -58,4 +63,15 @@ body {
 }
 body::-webkit-scrollbar {
     width: 0em;
+}
+.imgText a{
+    text-decoration: underline;
+    color:black;
+}
+.imgHover{
+    display:none;
+}
+.imgText:hover ~ .imgHover{
+    display: block;
+    position:absolute;
 }
