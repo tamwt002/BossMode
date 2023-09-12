@@ -1,6 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
-using System.Net;
 
 namespace RestaurantApp.Models
 {
@@ -24,5 +23,10 @@ namespace RestaurantApp.Models
         public int RestaurantId { get; set; }
 
 		public virtual Restaurant? Restaurant { get; set; } = null;
+
+
+		public string? UserId { get; set; }
+
+		public virtual IdentityUser? User { get; set; } = null;
     }
 }
