@@ -52,7 +52,7 @@ namespace RestaurantApp.Models
 
                 foreach (ApplicationUser user in users)
                 {
-                    if (!context.Users.Any(u => u.UserName == user.UserName))
+                    if (!context.Users.Any(u => u.Email == user.Email))
                     {
                         user.UserName = user.Email;
                         user.NormalizedUserName = user.UserName.ToUpper();
