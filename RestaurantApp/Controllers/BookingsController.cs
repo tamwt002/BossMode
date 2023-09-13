@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using RestaurantApp.Data;
 using RestaurantApp.Models;
+using System.Globalization;
 
 namespace RestaurantApp.Controllers
 {
@@ -45,9 +46,15 @@ namespace RestaurantApp.Controllers
         }
 
         // GET: Bookings/Create
-        public IActionResult Create()
+        public IActionResult Create(string? RestaurantId)
         {
-            ViewData["RestaurantId"] = new SelectList(_context.Set<Restaurant>(), "Id", "Id");
+            ViewData["RestaurantId"] = RestaurantId;
+            var restaurants = _context.Restaurant
+                .OrderBy(c => c.Name)
+                .ToList();
+            ViewData["restaurantList"] = new SelectList(restaurants,
+                                    nameof(Restaurant.Id),
+                                    nameof(Restaurant.Name));
             return View();
         }
 
@@ -56,7 +63,9 @@ namespace RestaurantApp.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("FirstName,LastName,DateTime,Phone,Address,NumberOfPeople,RestaurantId")] Booking booking)
+        public async Task<IActionResult> Create(
+            [Bind("FirstName,LastName,Phone,Address,Date,Time, NumberOfPeople,RestaurantId")] Booking booking
+        )
         {
             IEnumerable<ModelError> allErrors = ModelState.Values.SelectMany(v => v.Errors);
             if (ModelState.IsValid)
@@ -66,9 +75,11 @@ namespace RestaurantApp.Controllers
                     var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                     booking.UserId = userId;
                 }
+                string dateString = booking.Date + " " + booking.Time;
+                booking.DateTime = DateTime.ParseExact(dateString, "dd/MM/yyyy h:mmtt", CultureInfo.InvariantCulture);
                 _context.Add(booking);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Success));
             }
             ViewData["RestaurantId"] = new SelectList(_context.Set<Restaurant>(), "Id", "Id", booking.RestaurantId);
             return View(booking);
@@ -164,6 +175,13 @@ namespace RestaurantApp.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: Bookings
+        public async Task<IActionResult> Success()
+        {
+            return View();
+        }
+
 
         private bool BookingExists(int id)
         {

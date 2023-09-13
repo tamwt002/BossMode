@@ -97,5 +97,18 @@ footer{
     justify-content: right;
 }
 
+.dishes {
+    padding: 120px 0;
+}
+
+.dishes img {
+    width: 360px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.dishes h2 {
+    margin-bottom: 56px;
+}
 
 

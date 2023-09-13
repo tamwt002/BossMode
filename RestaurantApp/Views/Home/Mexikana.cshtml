@@ -6,6 +6,7 @@
 <header>
     <nav class="navbar navbar-expand">
         <div class="container-fluid">
+            <partial name="_LoginPartial.white" />
             <div class="navbar-collapse collapse d-sm-inline-flex">
                 <ul class="navbar-nav flex-grow-1 right-nav">
                     <li class="nav-item">
@@ -18,12 +19,11 @@
                         <a class="nav-link text-white" href="#contact">Contact</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="#about">About</a>
+                        <a class="nav-link text-white" href="#dishes">Dishes</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-white" href="#booking">Book Now</a>
                     </li>
-                    <partial name="_LoginPartial.white" />
                 </ul>
             </div>
         </div>
@@ -34,6 +34,16 @@
         <div class="banner mx-auto text-center">
             <img src="~/img/MexikanaLogo1.png" width="480" />
         </div>
+    </div>
+</section>
+
+<section id="dishes" class="dishes">
+    <h2 class="text-center">Our Dishes</h2>
+
+    <div class="container d-flex justify-content-evenly">
+        <img class="rounded" src="/img/MexicanaDish1.jpg" />
+        <img class="rounded" src="/img/MexicanaDish2 .jpg" />
+        <img class="rounded" src="/img/MexicanDish3.jpg" />
     </div>
 </section>
 
@@ -78,7 +88,9 @@
         </div>
     </div>
     <p id="booking" class="text-center mt-4">
-        <button class="booking btn btn-success btn-lg">MAKE A BOOKING</button>
+        <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="3" class="booking btn btn-success btn-lg">
+            MAKE A BOOKING
+        </a>
     </p>
 </section>
 
