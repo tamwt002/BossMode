@@ -46,10 +46,7 @@
 .center-nav {
     display: flex;
     justify-content: center;
-    align-items: center;
     width: 100%;
-    padding-left: 410px;
-    
 }
 
 body {
