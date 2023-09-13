@@ -28,6 +28,7 @@
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
                     <option value="">Select Restaurant...</option>
                 </select>
+                <span asp-validation-for="RestaurantId" class="text-danger"></span>
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
@@ -105,35 +106,43 @@
                 </div>
             </div>
 
-            <h4 class="form-header p-2 bg-secondary-subtle">
-                Payment
-            </h4>
+            <div id="payment" class="d-none">
 
-            <div class="mb-4">
-                <label for="CardName" class="control-label">Cardholder Name</label>
-                <input class="form-control" id="CardName" type="text" placeholder="John Smith">
-            </div>
+                <h4 class="form-header p-2 bg-secondary-subtle">
+                    Payment
+                </h4>
 
-            <div class="mb-4">
-                <label for="CardNo" class="control-label">Card Number</label>
-                <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
-            </div>
+                <div class="mb-4">
+                   <h5>Booking Fee: $<span id="booking-fee"></span></h5>
+                </div>
 
-            <div class="mb-4">
-                <div class="row">
-                    <div class="col-6">
-                        <label for="ExpireDate" class="control-label">Expire Date</label>
-                        <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
-                    </div>
-                    <div class="col-6">
-                        <label for="CVV" class="control-label">CVV/CVC</label>
-                        <input class="form-control" id="CVV" type="text" />
+
+                <div class="mb-4">
+                    <label for="CardName" class="control-label">Cardholder Name</label>
+                    <input class="form-control" id="CardName" type="text" placeholder="John Smith">
+                </div>
+
+                <div class="mb-4">
+                    <label for="CardNo" class="control-label">Card Number</label>
+                    <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
+                </div>
+
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="ExpireDate" class="control-label">Expire Date</label>
+                            <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
+                        </div>
+                        <div class="col-6">
+                            <label for="CVV" class="control-label">CVV/CVC</label>
+                            <input class="form-control" id="CVV" type="text" />
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="mb-4">
-                <input type="submit" value="Submit" class="btn btn-primary" />
+                <div class="mb-4">
+                    <input type="submit" value="Submit" class="btn btn-primary" />
+                </div>
             </div>
         </form>
     </div>
@@ -141,4 +150,22 @@
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
+            if (event.target.value) {
+                const bookingFee = document.querySelector('#booking-fee');
+                if (event.target.value == 1) {
+                    bookingFee.textContent = "75";
+                } else if (event.target.value == 2) {
+                    bookingFee.textContent = "100";
+                } else if (event.target.value == 3) {
+                    bookingFee.textContent = "100";
+                }
+                document.querySelector('#payment').classList.remove("d-none");
+            } else {
+                document.querySelector('#payment').classList.add("d-none");
+            }
+        });
+    </script>
 }
