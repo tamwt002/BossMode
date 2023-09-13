@@ -20,7 +20,7 @@ namespace RestaurantApp.Controllers.Admin
             _context = context;
         }
 
-        // GET: AdminRestaurants
+        // GET: admin/restaurants
         [Route("")]
         public async Task<IActionResult> Index()
         {
@@ -29,7 +29,7 @@ namespace RestaurantApp.Controllers.Admin
                           Problem("Entity set 'ApplicationDbContext.Restaurant'  is null.");
         }
 
-        // GET: AdminRestaurants/Details/5
+        // GET: admin/restaurants/Details/5
         [Route("{id}")]
         public async Task<IActionResult> Details(int? id)
         {
@@ -49,8 +49,8 @@ namespace RestaurantApp.Controllers.Admin
         }
 
 
-        // GET: AdminRestaurants/Edit/5
-        [Route("/edit/{id}")]
+        // GET: admin/restaurants/edit/5
+        [Route("edit/{id}")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null || _context.Restaurant == null)
@@ -63,14 +63,14 @@ namespace RestaurantApp.Controllers.Admin
             {
                 return NotFound();
             }
-            return View(restaurant);
+            return View("~/Views/Admin/Restaurants/Edit.cshtml", restaurant);
         }
 
-        // POST: AdminRestaurants/Edit/5
+        // POST: admin/restaurants/edit/5
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [Route("/{id}")]
+        [Route("edit/{id}")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Capacity")] Restaurant restaurant)
         {
