@@ -21,9 +21,11 @@ namespace RestaurantApp.Controllers.Admin
 
         // GET: Bookings
         [Route("")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? SearchDate)
         {
-            var applicationDbContext = _context.Booking.Include(b => b.Restaurant);
+            var DateFormat = "yyyy'-'MM'-'dd";
+            ViewData["SearchDate"] = SearchDate == null ? DateTime.Now.ToString(DateFormat) : SearchDate;
+            var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.DateTime.Date == DateTime.Parse((string)ViewData["SearchDate"]));
             return View("~/Views/Admin/Bookings/Index.cshtml", await applicationDbContext.ToListAsync());
         }
 
