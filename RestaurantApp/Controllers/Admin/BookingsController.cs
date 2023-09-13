@@ -13,20 +13,25 @@ namespace RestaurantApp.Controllers.Admin
     public class BookingsController : BaseController
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public BookingsController(ApplicationDbContext context)
+        public BookingsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: Bookings
         [Route("")]
         public async Task<IActionResult> Index(string? SearchDate)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             var DateFormat = "yyyy'-'MM'-'dd";
             ViewData["SearchDate"] = SearchDate == null ? DateTime.Now.ToString(DateFormat) : SearchDate;
             var applicationDbContext = _context.Booking.Include(b => b.Restaurant)
                 .Where(b => b.DateTime.Date == DateTime.Parse((string)ViewData["SearchDate"]))
+                .Where(b => b.Restaurant.Staffs.Where(s => s.Id == userId).Count() > 0)
                 .OrderBy(b => b.DateTime);
             return View("~/Views/Admin/Bookings/Index.cshtml", await applicationDbContext.ToListAsync());
         }
