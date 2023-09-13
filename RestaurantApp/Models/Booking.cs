@@ -15,11 +15,11 @@ namespace RestaurantApp.Models
 		[DataType(DataType.DateTime)]
 		public DateTime DateTime { get; set; }
 
-        [NotMapped]
-        public string Date { get; set; }
+		[NotMapped]
+		public string Date { get; set; }
 
-        [NotMapped]
-        public string Time { get; set; }
+		[NotMapped]
+		public string Time { get; set; }
 
 		public string Phone { get; set; }
 
@@ -31,18 +31,18 @@ namespace RestaurantApp.Models
 		public string SpecialRequirements { get; set; }
 
 		[NotMapped]
-		public List<string> SpecialRequirementList { 
-            get { return this.SpecialRequirements == null ? new List<string>() : this.SpecialRequirements.Split(",").ToList(); }
-			set { this.SpecialRequirements = string.Join(",", value); }
-         }
+		public List<string> SpecialRequirementList
+		{
+			get { return SpecialRequirements == null ? new List<string>() : SpecialRequirements.Split(",").ToList(); }
+			set { SpecialRequirements = string.Join(",", value); }
+		}
 
-        public int RestaurantId { get; set; }
+		public int RestaurantId { get; set; }
 
 		public virtual Restaurant? Restaurant { get; set; } = null;
-
 
 		public string? UserId { get; set; }
 
 		public virtual ApplicationUser? User { get; set; } = null;
-    }
+	}
 }

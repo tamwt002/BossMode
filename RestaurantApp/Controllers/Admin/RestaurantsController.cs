@@ -28,7 +28,7 @@ namespace RestaurantApp.Controllers.Admin
         [Route("")]
         public async Task<IActionResult> Index()
         {
-              return _context.Restaurant != null ? 
+              return _context.Restaurant != null ?
                           View("~/Views/Admin/Restaurants/Index.cshtml", await _context.Restaurant.ToListAsync()) :
                           Problem("Entity set 'ApplicationDbContext.Restaurant'  is null.");
         }
@@ -60,7 +60,7 @@ namespace RestaurantApp.Controllers.Admin
         [HttpPost]
         [Route("my")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Capacity")] Restaurant restaurant)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Name,OpeningDayList,OpeningHourList,Capacity")] Restaurant restaurant)
         {
             if (id != restaurant.Id)
             {
@@ -87,7 +87,7 @@ namespace RestaurantApp.Controllers.Admin
                 }
                 return RedirectToAction(nameof(Edit));
             }
-            return View(restaurant);
+            return View("~/Views/Admin/Restaurants/Edit.cshtml", restaurant);
         }
 
         // GET: admin/restaurants/Details/5
