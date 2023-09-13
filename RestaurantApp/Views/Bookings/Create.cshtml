@@ -2,14 +2,24 @@
 
 @{
     ViewData["Title"] = "Create";
+
+    string[] specialRequirements = {
+        "Birthday",
+        "Highchair",
+        "Dietary Requirement",
+        "Bringing a Gift Card",
+        "Disabled Access",
+        "Pram",
+        "First Time Visiting"
+    };
 }
 
 <h1 class="text-center">Make A Booking</h1>
 
 <hr />
-<div class="row justify-content-center py-4">
-    <div class="col-md-6">
-        <form asp-action="Create">
+<form asp-action="Create">
+    <div class="row justify-content-center py-4">
+        <div class="col-md-6">
             <h4 class="form-header p-2 bg-secondary-subtle">
                 Restaurant
             </h4>
@@ -18,6 +28,7 @@
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
                     <option value="">Select Restaurant...</option>
                 </select>
+                <span asp-validation-for="RestaurantId" class="text-danger"></span>
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
@@ -44,14 +55,18 @@
             </h4>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-4">
-                <label asp-for="FirstName" class="control-label">First Name</label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="LastName" class="control-label">Last Name</label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-6">
+                        <label asp-for="FirstName" class="control-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="LastName" class="control-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
             </div>
             <div class="mb-4">
                 <label asp-for="Phone" class="control-label">Phone Number</label>
@@ -68,44 +83,101 @@
                 <input asp-for="NumberOfPeople" class="form-control" />
                 <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
             </div>
- 
 
             <h4 class="form-header p-2 bg-secondary-subtle">
-                Payment
+                Special Requirements
             </h4>
 
             <div class="mb-4">
-                <label for="CardName" class="control-label">Cardholder Name</label>
-                <input class="form-control" id="CardName" type="text"  placeholder="John Smith">
+                <div class="row">
+                    @{int i = 0;}
+                    @foreach (var item in specialRequirements)
+                    {
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input name="SpecialRequirementList" class="form-check-input" type="checkbox" value="@item" id="special-requirements-@i">
+                                <label class="form-check-label" for="special-requirements-@i">
+                                    @item
+                                </label>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                </div>
             </div>
 
-            <div class="mb-4">
-                <label for="CardNo" class="control-label">Card Number</label>
-                <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="1234 4567 8910 1112">
-            </div>
-            
-            <div class="row">
-                <div class="col-6">
-                <div class="mb-4">
-                    <label for="ExpiryDate" class="control-label">Expiry Date</label>
-                    <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
-                </div>
-                </div>
-                <div class="col-6">
-                <div class="mb-4">
-                    <label for="CVV" class="control-label">CVV/CVC</label>
-                    <input class="form-control" id="CVV" type="text" placeholder="123"/>
-                </div>
-                </div>
-            </div>
             <div class="mb-4">
                 <input type="submit" value="Submit" class="btn btn-primary" />
             </div>
+        </div>
+        <div class="col-md-6">
+            <div id="payment" class="d-none">
 
-        </form>
+                <h4 class="form-header p-2 bg-secondary-subtle">
+                    Payment
+                </h4>
+
+                <div class="mb-4">
+                   <h5>Booking Fee: $<span id="booking-fee"></span></h5>
+                </div>
+
+
+                <div class="mb-4">
+                    <label for="CardName" class="control-label">Cardholder Name</label>
+                    <input class="form-control" id="CardName" type="text" placeholder="John Smith">
+                </div>
+
+                <div class="mb-4">
+                    <label for="CardNo" class="control-label">Card Number</label>
+                    <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
+                </div>
+
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="ExpireDate" class="control-label">Expire Date</label>
+                            <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
+                        </div>
+                        <div class="col-6">
+                            <label for="CVV" class="control-label">CVV/CVC</label>
+                            <input class="form-control" id="CVV" type="text" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
-</div>
+</form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        const restaurantId = document.querySelector("#RestaurantId");
+
+        function initPayment() {
+            const value = restaurantId.value;
+            if (value) {
+                const bookingFee = document.querySelector('#booking-fee');
+                if (value == 1) {
+                    bookingFee.textContent = "75";
+                } else if (value == 2) {
+                    bookingFee.textContent = "100";
+                } else if (value == 3) {
+                    bookingFee.textContent = "100";
+                }
+                document.querySelector('#payment').classList.remove("d-none");
+            } else {
+                document.querySelector('#payment').classList.add("d-none");
+            }
+
+        }
+
+        initPayment();
+
+        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
+            initPayment();
+        });
+    </script>
 }
