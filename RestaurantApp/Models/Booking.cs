@@ -13,6 +13,7 @@ namespace RestaurantApp.Models
 		public string LastName { get; set; }
 
 		[DataType(DataType.DateTime)]
+		[DisplayFormat(DataFormatString = "{0:dd/MM/yy hh:mm tt}")]
 		public DateTime DateTime { get; set; }
 
 		[NotMapped]
@@ -28,6 +29,7 @@ namespace RestaurantApp.Models
 		[Display(Name = "Number of People")]
 		public int NumberOfPeople { get; set; }
 
+		[Display(Name = "Special Requirements")]
 		public string SpecialRequirements { get; set; }
 
 		[NotMapped]
