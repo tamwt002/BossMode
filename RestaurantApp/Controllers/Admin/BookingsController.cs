@@ -25,7 +25,9 @@ namespace RestaurantApp.Controllers.Admin
         {
             var DateFormat = "yyyy'-'MM'-'dd";
             ViewData["SearchDate"] = SearchDate == null ? DateTime.Now.ToString(DateFormat) : SearchDate;
-            var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.DateTime.Date == DateTime.Parse((string)ViewData["SearchDate"]));
+            var applicationDbContext = _context.Booking.Include(b => b.Restaurant)
+                .Where(b => b.DateTime.Date == DateTime.Parse((string)ViewData["SearchDate"]))
+                .OrderBy(b => b.DateTime);
             return View("~/Views/Admin/Bookings/Index.cshtml", await applicationDbContext.ToListAsync());
         }
 
