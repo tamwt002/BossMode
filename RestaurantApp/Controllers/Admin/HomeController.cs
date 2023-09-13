@@ -9,13 +9,14 @@ using Microsoft.AspNetCore.Mvc;
 namespace RestaurantApp.Controllers.Admin
 
 {
-    public class AdminHomeController : Controller
+    [Route("admin")]
+    public class HomeController : Controller
     {
         // GET: /<controller>/
+        [Route("")]
         public IActionResult Index()
         {
-            return View();
+            return View("~/Views/Admin/Home/Index.cshtml");
         }
     }
 }
-
