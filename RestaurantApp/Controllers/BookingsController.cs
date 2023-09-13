@@ -45,9 +45,15 @@ namespace RestaurantApp.Controllers
         }
 
         // GET: Bookings/Create
-        public IActionResult Create()
+        public IActionResult Create(string? RestaurantId)
         {
-            ViewData["RestaurantId"] = new SelectList(_context.Set<Restaurant>(), "Id", "Id");
+            ViewData["RestaurantId"] = RestaurantId;
+            var restaurants = _context.Restaurant
+                .OrderBy(c => c.Name)
+                .ToList();
+            ViewData["restaurantList"] = new SelectList(restaurants,
+                                    nameof(Restaurant.Id),
+                                    nameof(Restaurant.Name));
             return View();
         }
 
