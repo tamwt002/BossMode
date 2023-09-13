@@ -21,13 +21,24 @@ body::-webkit-scrollbar {
 }
 
 header {
-    background-color: rgba(0,0,0,0.5);
-    color: #fff;
-    padding: 0;
     position: fixed;
     top: 0;
     width: 100%;
     z-index: 100;
+}
+
+.right-nav {
+    display: flex;
+    justify-content: right;
+}
+
+.center-nav {
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 nav ul {
@@ -36,7 +47,7 @@ nav ul {
 
 nav ul li{
     display: inline; 
-    margin-right: 20px;
+   
 }
 
 nav a{ 
@@ -56,16 +67,7 @@ nav a{
 
 .hero h1{
     font-size: 36px;
-}
 
-.btn {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: #e74c3c;
-    color: #fff;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: ease-in;
 }
 
 .btn:hover{
@@ -97,5 +99,32 @@ footer{
     justify-content: right;
 }
 
+.dishes {
+    padding: 120px 0;
+}
+
+.dishes img {
+    width: 360px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.dishes h2 {
+    margin-bottom: 56px;
+}
 
 
+
+@media screen and (max-width: 600px) {
+    .nav-right {
+        float: none;
+        display: block;
+    }
+
+    .center-nav {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+    }
+}
