@@ -57,12 +57,12 @@
             <div class="mb-4">
                 <div class="row">
                     <div class="col-6">
-                        <label asp-for="FirstName" class="control-label"></label>
+                        <label asp-for="FirstName" class="control-label">First Name</label>
                         <input asp-for="FirstName" class="form-control" />
                         <span asp-validation-for="FirstName" class="text-danger"></span>
                     </div>
                     <div class="col-6">
-                        <label asp-for="LastName" class="control-label"></label>
+                        <label asp-for="LastName" class="control-label">Last Name</label>
                         <input asp-for="LastName" class="form-control" />
                         <span asp-validation-for="LastName" class="text-danger"></span>
                     </div>
@@ -80,7 +80,7 @@
             </div>
             <div class="mb-4">
                 <label asp-for="NumberOfPeople" class="control-label">Number Of People</label>
-                <input asp-for="NumberOfPeople" class="form-control" />
+                <input onchange="offerBanquet()" asp-for="NumberOfPeople" class="form-control" />
                 <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
             </div>
 
@@ -179,5 +179,63 @@
         document.querySelector("#RestaurantId").addEventListener('change', (event) => {
             initPayment();
         });
+
+        //function restaurauntTime(){
+        //    const value = restaurantId.value;
+        //    const timeDropdown = document.querySelector("#Time");
+        //    const timeFrame = document.createElement("option");
+        //if (value){
+        //        if (value == 1){
+        //        timeFrame.textContent = "12:00pm";
+        //        timeDropdown.add(timeFrame);
+
+        //        timeFrame.textContent = "5:00pm";
+        //        timeDropdown.add(timeFrame);
+
+        //        timeFrame.textContent = "7:00pm";
+        //        timeDropdown.add(timeFrame);
+
+
+        //        }
+        //        if (value == 2) {
+
+        //            timeFrame.textContent = "10:00am";
+        //            timeDropdown.add(timeFrame)
+
+        //            timeFrame.textContent = "12:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "5:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "7:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //        }
+        //        if (value == 3) {
+
+        //            timeFrame.textContent = "5:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "7:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "9:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //        }
+        //}
+        //}
+
+        function offerBanquet(){
+
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            const NumPeopleValue = NumPeopleQuery.value;
+
+            if(NumPeopleValue > 4){
+            alert("Would you like to consider a banquet?");
+            }
+        
+        }
     </script>
 }
