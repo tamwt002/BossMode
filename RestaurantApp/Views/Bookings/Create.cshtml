@@ -54,14 +54,18 @@
             </h4>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-4">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-6">
+                        <label asp-for="FirstName" class="control-label"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="LastName" class="control-label"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
             </div>
             <div class="mb-4">
                 <label asp-for="Phone" class="control-label"></label>
@@ -116,13 +120,16 @@
             </div>
 
             <div class="mb-4">
-                <label for="ExpireDate" class="control-label">Expire Date</label>
-                <input class="form-control" id="ExpireDate" type="text" placeholder="xx/xx" />
-            </div>
-
-            <div class="mb-4">
-                <label for="CVV" class="control-label">CVV/CVC</label>
-                <input class="form-control" id="CVV" type="text" />
+                <div class="row">
+                    <div class="col-6">
+                        <label for="ExpireDate" class="control-label">Expire Date</label>
+                        <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
+                    </div>
+                    <div class="col-6">
+                        <label for="CVV" class="control-label">CVV/CVC</label>
+                        <input class="form-control" id="CVV" type="text" />
+                    </div>
+                </div>
             </div>
 
             <div class="mb-4">

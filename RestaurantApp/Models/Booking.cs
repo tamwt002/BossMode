@@ -25,6 +25,7 @@ namespace RestaurantApp.Models
 
 		public string Address { get; set; }
 
+		[Display(Name = "Number of People")]
 		public int NumberOfPeople { get; set; }
 
 		public string SpecialRequirements { get; set; }
