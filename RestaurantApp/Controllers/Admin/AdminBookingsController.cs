@@ -41,7 +41,7 @@ namespace RestaurantApp.Controllers.Admin
                 return View(existingData);
             }
 
-            // To include the time portion, create DateTime objects for the selected date's start and end times.
+           
             DateTime startDate = selectedDate.Value.Date;
             DateTime endDate = startDate.AddDays(1);
 
