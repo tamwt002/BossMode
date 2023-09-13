@@ -3,14 +3,23 @@ using Microsoft.EntityFrameworkCore;
 
 namespace RestaurantApp.Data;
 
-public class ApplicationDbContext : IdentityDbContext
+public class ApplicationDbContext : IdentityDbContext<Models.ApplicationUser>
 {
+    public DbSet<Models.Booking> Booking { get; set; }
+    public DbSet<Models.Restaurant> Restaurant{ get; set; }
+    public DbSet<Models.ApplicationUser> ApplicationUser { get; set; }
+
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)
     {
     }
 
-    public DbSet<RestaurantApp.Models.Booking> Booking { get; set; }
-    public DbSet<RestaurantApp.Models.Restaurant> Restaurant{ get; set; }
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        base.OnModelCreating(builder);
+        // Customize the ASP.NET Identity model and override the defaults if needed.
+        // For example, you can rename the ASP.NET Identity table names and more.
+        // Add your customizations after calling base.OnModelCreating(builder);
+    }
 }
 
