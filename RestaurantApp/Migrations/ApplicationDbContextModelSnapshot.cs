@@ -201,6 +201,9 @@ namespace RestaurantApp.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<int?>("RestaurantId")
+                        .HasColumnType("int");
+
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
@@ -220,6 +223,8 @@ namespace RestaurantApp.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("RestaurantId");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -347,6 +352,15 @@ namespace RestaurantApp.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("RestaurantApp.Models.ApplicationUser", b =>
+                {
+                    b.HasOne("RestaurantApp.Models.Restaurant", "Restaurant")
+                        .WithMany("Staffs")
+                        .HasForeignKey("RestaurantId");
+
+                    b.Navigation("Restaurant");
+                });
+
             modelBuilder.Entity("RestaurantApp.Models.Booking", b =>
                 {
                     b.HasOne("RestaurantApp.Models.Restaurant", "Restaurant")
@@ -362,6 +376,11 @@ namespace RestaurantApp.Migrations
                     b.Navigation("Restaurant");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("RestaurantApp.Models.Restaurant", b =>
+                {
+                    b.Navigation("Staffs");
                 });
 #pragma warning restore 612, 618
         }

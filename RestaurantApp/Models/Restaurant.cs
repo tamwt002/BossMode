@@ -10,6 +10,8 @@ namespace RestaurantApp.Models
 		public int Capacity { get; set; }
 
 		public int BookingFee { get; set; }
+
+        public List<ApplicationUser> Staffs { get; } = new();
 	}
 }
 

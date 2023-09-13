@@ -24,3 +24,11 @@ INFS 2042 Project Studio Project
     - Open Package Manager Console
     - Run `Update-Database`
 3. Run the project.
+
+## Test Users
+
+| Restaurant  | Email                 | Password |
+|-------------|-----------------------|----------|
+| Bamboo Leaf | manager_a@example.com | password |
+| La Oest     | manager_b@example.com | password |
+| Mexikana    | manager_c@example.com | password |
