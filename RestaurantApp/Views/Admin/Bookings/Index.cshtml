@@ -6,6 +6,18 @@
 }
 
 <h1>Bookings</h1>
+<form method="get" action="/ControllerName/BooingsByDate" id="sortForm">
+    <div class="form-group row">
+        <label for="selectedDate" class="col-2 col-form-label fw-bold">Select A Date To Sort By:</label>
+        <div class="col-2">
+                <input type="date" class="form-control shadow-sm" id="selectedDate" name="selectedDate">
+        </div>
+        <div class="col-1">
+            <button type="submit" class="btn btn-primary">View</button>
+        </div>
+    </div>
+</form>
+
 
 <form method="get" asp-action="Index">
     <div class="row mb-4">
@@ -72,7 +84,7 @@
                 @Html.DisplayFor(modelItem => item.NumberOfPeople)
             </td>
             <td>
-                @Html.DisplayFor(modelIem => item.SpecialRequirements)
+s               @Html.DisplayFor(modelIem => item.SpecialRequirements)
             </td>
         </tr>
 }
