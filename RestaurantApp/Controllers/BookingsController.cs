@@ -49,6 +49,7 @@ namespace RestaurantApp.Controllers
         public IActionResult Create(string? RestaurantId)
         {
             ViewData["RestaurantId"] = RestaurantId;
+
             var restaurants = _context.Restaurant
                 .OrderBy(c => c.Name)
                 .ToList();
@@ -64,9 +65,11 @@ namespace RestaurantApp.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("FirstName,LastName,Phone,Address,Date,Time, NumberOfPeople,RestaurantId")] Booking booking
+            [Bind("FirstName,LastName,Phone,Address,Date,Time, SpecialRequirementList, NumberOfPeople,RestaurantId")] Booking booking,
+            string[] specialRequirements
         )
         {
+            Console.WriteLine(specialRequirements);
             IEnumerable<ModelError> allErrors = ModelState.Values.SelectMany(v => v.Errors);
             if (ModelState.IsValid)
             {
@@ -77,11 +80,22 @@ namespace RestaurantApp.Controllers
                 }
                 string dateString = booking.Date + " " + booking.Time;
                 booking.DateTime = DateTime.ParseExact(dateString, "dd/MM/yyyy h:mmtt", CultureInfo.InvariantCulture);
+
+                //booking.SpecialRequirements = string.Join(", ", specialRequirements);
+
                 _context.Add(booking);
                 await _context.SaveChangesAsync();
                 return RedirectToAction(nameof(Success));
             }
-            ViewData["RestaurantId"] = new SelectList(_context.Set<Restaurant>(), "Id", "Id", booking.RestaurantId);
+
+            var restaurants = _context.Restaurant
+                .OrderBy(c => c.Name)
+                .ToList();
+            ViewData["restaurantList"] = new SelectList(restaurants,
+                                    nameof(Restaurant.Id),
+                                    nameof(Restaurant.Name));
+
+
             return View(booking);
         }
 

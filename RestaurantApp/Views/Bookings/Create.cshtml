@@ -2,6 +2,16 @@
 
 @{
     ViewData["Title"] = "Create";
+
+    string[] specialRequirements = {
+        "Birthday",
+        "Highchair",
+        "Dietary Requirement",
+        "Bringing a Gift Card",
+        "Disabled Access",
+        "Pram",
+        "First Time Visiting"
+    };
 }
 
 <h1 class="text-center">Make A Booking</h1>
@@ -68,7 +78,28 @@
                 <input asp-for="NumberOfPeople" class="form-control" />
                 <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
             </div>
- 
+
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Special Requirements
+            </h4>
+
+            <div class="mb-4">
+                <div class="row">
+                    @{int i = 0;}
+                    @foreach (var item in specialRequirements)
+                    {
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input name="SpecialRequirementList" class="form-check-input" type="checkbox" value="@item" id="special-requirements-@i">
+                                <label class="form-check-label" for="special-requirements-@i">
+                                    @item
+                                </label>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                </div>
+            </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
                 Payment
@@ -76,7 +107,7 @@
 
             <div class="mb-4">
                 <label for="CardName" class="control-label">Cardholder Name</label>
-                <input class="form-control" id="CardName" type="text"  placeholder="John Smith">
+                <input class="form-control" id="CardName" type="text" placeholder="John Smith">
             </div>
 
             <div class="mb-4">

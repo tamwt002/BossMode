@@ -27,6 +27,14 @@ namespace RestaurantApp.Models
 
 		public int NumberOfPeople { get; set; }
 
+		public string? SpecialRequirements { get; set; }
+
+		[NotMapped]
+		public List<string> SpecialRequirementList { 
+            get { return this.SpecialRequirements == null ? new List<string>() : this.SpecialRequirements.Split(",").ToList(); }
+			set { this.SpecialRequirements = string.Join(",", value); }
+        }
+
         public int RestaurantId { get; set; }
 
 		public virtual Restaurant? Restaurant { get; set; } = null;
