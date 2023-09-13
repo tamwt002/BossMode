@@ -79,7 +79,7 @@ namespace RestaurantApp.Controllers
                 booking.DateTime = DateTime.ParseExact(dateString, "dd/MM/yyyy h:mmtt", CultureInfo.InvariantCulture);
                 _context.Add(booking);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Success));
             }
             ViewData["RestaurantId"] = new SelectList(_context.Set<Restaurant>(), "Id", "Id", booking.RestaurantId);
             return View(booking);
@@ -175,6 +175,13 @@ namespace RestaurantApp.Controllers
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+
+        // GET: Bookings
+        public async Task<IActionResult> Success()
+        {
+            return View();
+        }
+
 
         private bool BookingExists(int id)
         {
