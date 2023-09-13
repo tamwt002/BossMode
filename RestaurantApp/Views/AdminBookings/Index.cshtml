@@ -6,7 +6,13 @@
 }
 
 <h1>Bookings</h1>
-
+<form method="get" action="/ControllerName/BooingsByDate">
+    <div class="form-group">
+        <label for="selectedDate">Select a Date:</label>
+        <input type="date" class="form-control" id="selectedDate" name="selectedDate">
+    </div>
+    <button type="submit" class="btn btn-primary">View</button>
+</form>
 <table class="table">
     <thead>
         <tr>
@@ -54,9 +60,6 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.NumberOfPeople)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Restaurant.Id)
             </td>
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |

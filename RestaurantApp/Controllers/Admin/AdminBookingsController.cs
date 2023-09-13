@@ -21,9 +21,31 @@ namespace RestaurantApp.Controllers.Admin
         // GET: Bookings
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Booking.Include(b => b.Restaurant);
+            var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.RestaurantId == 1);
             return View(await applicationDbContext.ToListAsync());
         }
+
+        // GET: Bookings by Date and Sorted by Time
+
+        public async Task<IActionResult> BooingsByDate(DateTime? selectedDate)
+        {
+            if (!selectedDate.HasValue)
+            {
+                return View(await _context.Booking.Include(b => b.Restaurant).Where(b => b.RestaurantId == 1).ToListAsync());
+            }
+
+            // To include the time portion, create DateTime objects for the selected date's start and end times.
+            DateTime startDate = selectedDate.Value.Date;
+            DateTime endDate = startDate.AddDays(1);
+
+            var applicationDbContext = _context.Booking
+                .Include(b => b.Restaurant)
+                .Where(b => b.RestaurantId == 1 && b.DateTime >= startDate && b.DateTime < endDate)
+                .OrderBy(b => b.DateTime);
+
+            return View(await applicationDbContext.ToListAsync());
+        }
+
 
         // GET: Bookings/Details/5
         public async Task<IActionResult> Details(int? id)
