@@ -6,7 +6,6 @@
 }
 
 .right-nav {
-    display: flex;
     justify-content: right;
 }
 
@@ -44,12 +43,12 @@
 }
 
 .center-nav {
-    display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    padding-left: 410px;
-    
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 body {
@@ -60,4 +59,18 @@ body {
 
 body::-webkit-scrollbar {
     width: 0em;
+}
+
+@media screen and (max-width: 600px) {
+    .nav-right {
+        float: none;
+        display: block;
+    }
+
+    .center-nav {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+    }
 }
