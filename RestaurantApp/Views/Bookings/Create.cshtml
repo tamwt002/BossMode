@@ -154,20 +154,30 @@
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
     <script>
-        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
-            if (event.target.value) {
+        const restaurantId = document.querySelector("#RestaurantId");
+
+        function initPayment() {
+            const value = restaurantId.value;
+            if (value) {
                 const bookingFee = document.querySelector('#booking-fee');
-                if (event.target.value == 1) {
+                if (value == 1) {
                     bookingFee.textContent = "75";
-                } else if (event.target.value == 2) {
+                } else if (value == 2) {
                     bookingFee.textContent = "100";
-                } else if (event.target.value == 3) {
+                } else if (value == 3) {
                     bookingFee.textContent = "100";
                 }
                 document.querySelector('#payment').classList.remove("d-none");
             } else {
                 document.querySelector('#payment').classList.add("d-none");
             }
+
+        }
+
+        initPayment();
+
+        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
+            initPayment();
         });
     </script>
 }
