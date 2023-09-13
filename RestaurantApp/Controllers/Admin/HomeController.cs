@@ -12,7 +12,7 @@ namespace RestaurantApp.Controllers.Admin
         [Route("")]
         public IActionResult Index()
         {
-            return View("~/Views/Admin/Home/Index.cshtml");
+            return LocalRedirect("/admin/bookings");
         }
     }
 }
