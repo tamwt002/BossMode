@@ -10,7 +10,7 @@ using RestaurantApp.Models;
 namespace RestaurantApp.Controllers.Admin
 {
     [Route("admin/bookings")]
-    public class BookingsController : Controller
+    public class BookingsController : BaseController
     {
         private readonly ApplicationDbContext _context;
 

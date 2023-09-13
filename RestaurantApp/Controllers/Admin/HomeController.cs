@@ -10,7 +10,7 @@ namespace RestaurantApp.Controllers.Admin
 
 {
     [Route("admin")]
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
         // GET: /<controller>/
         [Route("")]

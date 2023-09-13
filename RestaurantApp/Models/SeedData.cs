@@ -45,9 +45,9 @@ namespace RestaurantApp.Models
 
                 var roleStore = new RoleStore<IdentityRole>(context);
 
-                if (!context.Roles.Any(r => r.Name == "staff"))
+                if (!context.Roles.Any(r => r.Name == "Staff"))
                 {
-                    await roleStore.CreateAsync(new IdentityRole { Name = "staff", NormalizedName = "staff" });
+                    await roleStore.CreateAsync(new IdentityRole { Name = "Staff", NormalizedName = "Staff" });
                 }
 
                 foreach (ApplicationUser user in users)
@@ -63,7 +63,7 @@ namespace RestaurantApp.Models
                         user.PasswordHash = hashed;
                         var userStore = new UserStore<ApplicationUser>(context);
                         await userStore.CreateAsync(user);
-                        await userStore.AddToRoleAsync(user, "staff");
+                        await userStore.AddToRoleAsync(user, "Staff");
                     }
                 }
 

@@ -11,7 +11,7 @@ using RestaurantApp.Models;
 namespace RestaurantApp.Controllers.Admin
 {
     [Route("admin/restaurants")]
-    public class RestaurantsController : Controller
+    public class RestaurantsController : BaseController
     {
         private readonly ApplicationDbContext _context;
 
