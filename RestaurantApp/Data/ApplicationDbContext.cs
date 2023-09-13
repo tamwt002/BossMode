@@ -11,5 +11,6 @@ public class ApplicationDbContext : IdentityDbContext
     }
 
     public DbSet<RestaurantApp.Models.Booking> Booking { get; set; }
+    public DbSet<RestaurantApp.Models.Restaurant> Restaurant{ get; set; }
 }
 
