@@ -15,7 +15,6 @@
             </h4>
 
             <div class="mb-4">
-                <label asp-for="RestaurantId" class="control-label"></label>
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
                     <option value="">Select Restaurant...</option>
                 </select>
@@ -25,9 +24,19 @@
                 Date
             </h4>
             <div class="mb-4">
-                <label asp-for="DateTime" class="control-label"></label>
-                <input asp-for="DateTime" class="form-control" />
-                <span asp-validation-for="DateTime" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-6">
+                        <select class="form-control" name="Date">
+                            <option value="01/09/2023">Mon - 01/09/2023</option>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <select class="form-control" name="Time">
+                            <option value="5:40pm">05:40pm</option>
+                        </select>
+                    </div>
+                </div>
+                @*<span asp-validation-for="DateTime" class="text-danger"></span>*@
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">

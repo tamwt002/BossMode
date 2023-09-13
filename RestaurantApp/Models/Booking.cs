@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RestaurantApp.Models
 {
@@ -13,6 +14,12 @@ namespace RestaurantApp.Models
 
 		[DataType(DataType.DateTime)]
 		public DateTime DateTime { get; set; }
+
+        [NotMapped]
+        public string Date { get; set; }
+
+        [NotMapped]
+        public string Time { get; set; }
 
 		public string Phone { get; set; }
 
