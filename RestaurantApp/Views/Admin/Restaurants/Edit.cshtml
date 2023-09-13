@@ -1,21 +1,18 @@
 @model RestaurantApp.Models.Restaurant
 
 @{
+    Layout = "_Admin";
     ViewData["Title"] = "Edit";
 }
 
-<h1>Edit</h1>
+<h1>@Model.Name</h1>
 
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="Edit">
+        <form method="post" asp-action="Edit">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <input type="hidden" asp-for="Id" />
-            <div class="mb-4">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
+            <input type="hidden" asp-for="Name" />
             <div class="mb-4">
                 <label asp-for="Capacity" class="control-label"></label>
                 <input asp-for="Capacity" class="form-control" />
@@ -26,10 +23,6 @@
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="Index">Back to List</a>
 </div>
 
 @section Scripts {

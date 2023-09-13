@@ -7,6 +7,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using RestaurantApp.Data;
 using RestaurantApp.Models;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Claims;
 
 namespace RestaurantApp.Controllers.Admin
 {
@@ -14,10 +16,12 @@ namespace RestaurantApp.Controllers.Admin
     public class RestaurantsController : BaseController
     {
         private readonly ApplicationDbContext _context;
+        private readonly UserManager<ApplicationUser> _userManager;
 
-        public RestaurantsController(ApplicationDbContext context)
+        public RestaurantsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
         }
 
         // GET: admin/restaurants
@@ -29,36 +33,20 @@ namespace RestaurantApp.Controllers.Admin
                           Problem("Entity set 'ApplicationDbContext.Restaurant'  is null.");
         }
 
-        // GET: admin/restaurants/Details/5
-        [Route("{id}")]
-        public async Task<IActionResult> Details(int? id)
+        // GET: admin/restaurants/edit/5
+        [Route("my")]
+        public async Task<IActionResult> Edit()
         {
-            if (id == null || _context.Restaurant == null)
+            if (_context.Restaurant == null)
             {
                 return NotFound();
             }
+
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var user = await _userManager.FindByIdAsync(userId);
 
             var restaurant = await _context.Restaurant
-                .FirstOrDefaultAsync(m => m.Id == id);
-            if (restaurant == null)
-            {
-                return NotFound();
-            }
-
-            return View(restaurant);
-        }
-
-
-        // GET: admin/restaurants/edit/5
-        [Route("edit/{id}")]
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null || _context.Restaurant == null)
-            {
-                return NotFound();
-            }
-
-            var restaurant = await _context.Restaurant.FindAsync(id);
+                .FirstOrDefaultAsync(m => m.Id == user.RestaurantId);
             if (restaurant == null)
             {
                 return NotFound();
@@ -70,7 +58,7 @@ namespace RestaurantApp.Controllers.Admin
         // To protect from overposting attacks, enable the specific properties you want to bind to.
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
-        [Route("edit/{id}")]
+        [Route("my")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Capacity")] Restaurant restaurant)
         {
@@ -97,8 +85,27 @@ namespace RestaurantApp.Controllers.Admin
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Edit));
             }
+            return View(restaurant);
+        }
+
+        // GET: admin/restaurants/Details/5
+        [Route("{id}")]
+        public async Task<IActionResult> Details(int? id)
+        {
+            if (id == null || _context.Restaurant == null)
+            {
+                return NotFound();
+            }
+
+            var restaurant = await _context.Restaurant
+                .FirstOrDefaultAsync(m => m.Id == id);
+            if (restaurant == null)
+            {
+                return NotFound();
+            }
+
             return View(restaurant);
         }
 
