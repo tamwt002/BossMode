@@ -27,13 +27,20 @@ namespace RestaurantApp.Controllers.Admin
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            var DateFormat = "yyyy'-'MM'-'dd";
-            ViewData["SearchDate"] = SearchDate == null ? DateTime.Now.ToString(DateFormat) : SearchDate;
-            var applicationDbContext = _context.Booking.Include(b => b.Restaurant)
-                .Where(b => b.DateTime.Date == DateTime.Parse((string)ViewData["SearchDate"]))
-                .Where(b => b.Restaurant.Staffs.Where(s => s.Id == userId).Count() > 0)
-                .OrderBy(b => b.DateTime);
-            return View("~/Views/Admin/Bookings/Index.cshtml", await applicationDbContext.ToListAsync());
+            // var DateFormat = "yyyy'-'MM'-'dd";
+            ViewData["SearchDate"] = SearchDate ?? "";
+
+            var bookingsQuery = _context.Booking.Include(b => b.Restaurant)
+                .Where(b => b.Restaurant.Staffs.Where(s => s.Id == userId).Count() > 0);
+
+            if (!string.IsNullOrWhiteSpace(SearchDate))
+            {
+                bookingsQuery = bookingsQuery.Where(b => b.DateTime.Date == DateTime.Parse(SearchDate));
+            }
+
+            bookingsQuery = bookingsQuery.OrderByDescending(b => b.DateTime);
+
+            return View("~/Views/Admin/Bookings/Index.cshtml", await bookingsQuery.ToListAsync());
         }
 
         // GET: Bookings/Details/5
