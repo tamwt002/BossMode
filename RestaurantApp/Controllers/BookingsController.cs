@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using RestaurantApp.Data;
 using RestaurantApp.Models;
 using System.Globalization;
+using System.Text.Json;
 
 namespace RestaurantApp.Controllers
 {
@@ -50,6 +51,8 @@ namespace RestaurantApp.Controllers
         {
             ViewData["RestaurantId"] = RestaurantId;
 
+            ViewData["Banquets"] = JsonSerializer.Serialize(_context.Banquet.ToList());
+
             var restaurants = _context.Restaurant
                 .OrderBy(c => c.Name)
                 .ToList();
@@ -65,7 +68,7 @@ namespace RestaurantApp.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(
-            [Bind("FirstName,LastName,Phone,Address,Date,Time, SpecialRequirementList, NumberOfPeople,RestaurantId")] Booking booking,
+            [Bind("FirstName,LastName,Phone,Address,Date,Time, SpecialRequirementList,Banquet, NumberOfPeople,RestaurantId")] Booking booking,
             string[] specialRequirements
         )
         {

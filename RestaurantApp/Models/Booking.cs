@@ -41,6 +41,8 @@ namespace RestaurantApp.Models
 			set { SpecialRequirements = string.Join(",", value); }
 		}
 
+		public string? Banquet { get; set; }
+
 		public int RestaurantId { get; set; }
 
 		public virtual Restaurant? Restaurant { get; set; } = null;
