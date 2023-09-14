@@ -32,7 +32,7 @@ namespace RestaurantApp.Models
 		public int NumberOfPeople { get; set; }
 
 		[Display(Name = "Special Requirements")]
-		public string SpecialRequirements { get; set; }
+		public string? SpecialRequirements { get; set; }
 
 		[NotMapped]
 		public List<string>? SpecialRequirementList
