@@ -26,7 +26,6 @@
 
             <div class="mb-4">
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
-                    <option value="">Select Restaurant...</option>
                 </select>
                 <span asp-validation-for="RestaurantId" class="text-danger"></span>
             </div>
@@ -78,11 +77,6 @@
                 <input asp-for="Address" class="form-control" />
                 <span asp-validation-for="Address" class="text-danger"></span>
             </div>
-            <div class="mb-4">
-                <label asp-for="NumberOfPeople" class="control-label">Number Of People</label>
-                <input onchange="offerBanquet()" asp-for="NumberOfPeople" class="form-control" />
-                <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
-            </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
                 Special Requirements
@@ -111,6 +105,22 @@
             </div>
         </div>
         <div class="col-md-6">
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Number Of People
+            </h4>
+
+            <div class="mb-4">
+                <input asp-for="NumberOfPeople" class="form-control" value="1" />
+                <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4 d-none" id="banquet-control">
+                <label asp-for="Banquet" class="control-label">Banquet</label>
+                <select asp-for="Banquet" class="form-control">
+                </select>
+                <span asp-validation-for="Banquet" class="text-danger"></span>
+            </div>
+
             <div id="payment" class="d-none">
 
                 <h4 class="form-header p-2 bg-secondary-subtle">
@@ -120,7 +130,6 @@
                 <div class="mb-4">
                    <h5>Booking Fee: $<span id="booking-fee"></span></h5>
                 </div>
-
 
                 <div class="mb-4">
                     <label for="CardName" class="control-label">Cardholder Name</label>
@@ -153,7 +162,7 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
 
-    <script>
+<script>
         const restaurantId = document.querySelector("#RestaurantId");
 
         function initPayment() {
@@ -227,31 +236,49 @@
         //}
         //}
 
-        function offerBanquet(){
+        const banquets = @Html.Raw(@ViewData["Banquets"]);
 
-           const NumPeopleQuery = document.querySelector("#NumberOfPeople");
-            const NumPeopleValue = NumPeopleQuery.value;
-            const value = restaurantId.value;
+        function initBanquet() {
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            NumPeopleQuery.addEventListener('change', offerBanquet);
 
-
-            // might need to change, might alert after every number if using the up/down arrows
-            // also probably will not use an alert, just a placeholder atm
-            if(NumPeopleValue > 4 && value == 1){
-            alert("Would you like to consider a banquet?");
-            }
-
-
-            // setup when minimum for a banquet is given by La Oeste
-            if (NumPeopleValue > 1111 && value == 2) {
-                alert("Would you like to consider a banquet?");
-            }
-
-            // setup when minimum for a banquet is given by Mexikana
-            if (NumPeopleValue > 1111 && value == 3) {
-                alert("Would you like to consider a banquet?");
-            }
-        
+            restaurantId.addEventListener('change', () => {
+                NumPeopleQuery.value = 1;
+                offerBanquet();
+            });
         }
-        
-    </script>
+
+        initBanquet();
+
+
+        function offerBanquet(event){
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            const NumPeopleValue = NumPeopleQuery.value;
+
+            const banquetControl = document.querySelector('#banquet-control');
+
+            if (NumPeopleValue < 5) {
+                banquetControl.classList.add('d-none');
+                return;
+            }
+
+            const avaliableBanquets = banquets.filter(b => b.RestaurantId == restaurantId.value);
+
+            const banquteSelect = document.querySelector('#Banquet');
+            banquteSelect.value = "";
+            banquteSelect.innerHTML = "";
+
+
+            for (banquet of avaliableBanquets) { 
+                const option = document.createElement("option");
+                option.value = banquet.Name;
+                option.textContent = banquet.Name;
+                banquteSelect.appendChild(option);
+            }
+
+            banquetControl.classList.remove('d-none');
+        }
+
+
+</script>
 }
