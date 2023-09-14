@@ -239,8 +239,13 @@
         const banquets = @Html.Raw(@ViewData["Banquets"]);
 
         function initBanquet() {
-           const NumPeopleQuery = document.querySelector("#NumberOfPeople");
-          NumPeopleQuery.addEventListener('change', offerBanquet);
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            NumPeopleQuery.addEventListener('change', offerBanquet);
+
+            restaurantId.addEventListener('change', () => {
+                NumPeopleQuery.value = 1;
+                offerBanquet();
+            });
         }
 
         initBanquet();
@@ -260,6 +265,7 @@
             const avaliableBanquets = banquets.filter(b => b.RestaurantId == restaurantId.value);
 
             const banquteSelect = document.querySelector('#Banquet');
+            banquteSelect.value = "";
             banquteSelect.innerHTML = "";
 
 
