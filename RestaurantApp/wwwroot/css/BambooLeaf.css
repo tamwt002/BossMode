@@ -10,6 +10,16 @@
     justify-content: right;
 }
 
+.center-nav {
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
 .hero {
     position: relative;
     overflow: hidden;
