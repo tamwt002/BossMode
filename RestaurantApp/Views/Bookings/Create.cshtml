@@ -2,14 +2,24 @@
 
 @{
     ViewData["Title"] = "Create";
+
+    string[] specialRequirements = {
+        "Birthday",
+        "Highchair",
+        "Dietary Requirement",
+        "Bringing a Gift Card",
+        "Disabled Access",
+        "Pram",
+        "First Time Visiting"
+    };
 }
 
 <h1 class="text-center">Make A Booking</h1>
 
 <hr />
-<div class="row justify-content-center py-4">
-    <div class="col-md-6">
-        <form asp-action="Create">
+<form asp-action="Create">
+    <div class="row justify-content-center py-4">
+        <div class="col-md-6">
             <h4 class="form-header p-2 bg-secondary-subtle">
                 Restaurant
             </h4>
@@ -18,6 +28,7 @@
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
                     <option value="">Select Restaurant...</option>
                 </select>
+                <span asp-validation-for="RestaurantId" class="text-danger"></span>
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
@@ -40,62 +51,207 @@
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
-                Yor Information
+                Your Information
             </h4>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-4">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-6">
+                        <label asp-for="FirstName" class="control-label">First Name</label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="LastName" class="control-label">Last Name</label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
             </div>
             <div class="mb-4">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="Phone" class="control-label"></label>
+                <label asp-for="Phone" class="control-label">Phone Number</label>
                 <input asp-for="Phone" class="form-control" />
                 <span asp-validation-for="Phone" class="text-danger"></span>
             </div>
             <div class="mb-4">
-                <label asp-for="Address" class="control-label"></label>
+                <label asp-for="Address" class="control-label">Address</label>
                 <input asp-for="Address" class="form-control" />
                 <span asp-validation-for="Address" class="text-danger"></span>
             </div>
             <div class="mb-4">
-                <label asp-for="NumberOfPeople" class="control-label"></label>
-                <input asp-for="NumberOfPeople" class="form-control" />
+                <label asp-for="NumberOfPeople" class="control-label">Number Of People</label>
+                <input onchange="offerBanquet()" asp-for="NumberOfPeople" class="form-control" />
                 <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
             </div>
- 
 
             <h4 class="form-header p-2 bg-secondary-subtle">
-                Payment
+                Special Requirements
             </h4>
 
             <div class="mb-4">
-                <label for="CardNo" class="control-label">Card Number</label>
-                <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
-            </div>
-
-            <div class="mb-4">
-                <label for="ExpireDate" class="control-label">Expire Date</label>
-                <input class="form-control" id="ExpireDate" type="text" placeholder="xx/xx" />
-            </div>
-
-            <div class="mb-4">
-                <label for="CVV" class="control-label">CVV/CVC</label>
-                <input class="form-control" id="CVV" type="text" />
+                <div class="row">
+                    @{int i = 0;}
+                    @foreach (var item in specialRequirements)
+                    {
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input name="SpecialRequirementList" class="form-check-input" type="checkbox" value="@item" id="special-requirements-@i">
+                                <label class="form-check-label" for="special-requirements-@i">
+                                    @item
+                                </label>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                </div>
             </div>
 
             <div class="mb-4">
                 <input type="submit" value="Submit" class="btn btn-primary" />
             </div>
-        </form>
+        </div>
+        <div class="col-md-6">
+            <div id="payment" class="d-none">
+
+                <h4 class="form-header p-2 bg-secondary-subtle">
+                    Payment
+                </h4>
+
+                <div class="mb-4">
+                   <h5>Booking Fee: $<span id="booking-fee"></span></h5>
+                </div>
+
+
+                <div class="mb-4">
+                    <label for="CardName" class="control-label">Cardholder Name</label>
+                    <input class="form-control" id="CardName" type="text" placeholder="John Smith">
+                </div>
+
+                <div class="mb-4">
+                    <label for="CardNo" class="control-label">Card Number</label>
+                    <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
+                </div>
+
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="ExpireDate" class="control-label">Expire Date</label>
+                            <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
+                        </div>
+                        <div class="col-6">
+                            <label for="CVV" class="control-label">CVV/CVC</label>
+                            <input class="form-control" id="CVV" type="text" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
-</div>
+</form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+    <script>
+        const restaurantId = document.querySelector("#RestaurantId");
+
+        function initPayment() {
+            const value = restaurantId.value;
+            if (value) {
+                const bookingFee = document.querySelector('#booking-fee');
+                if (value == 1) {
+                    bookingFee.textContent = "75";
+                } else if (value == 2) {
+                    bookingFee.textContent = "100";
+                } else if (value == 3) {
+                    bookingFee.textContent = "100";
+                }
+                document.querySelector('#payment').classList.remove("d-none");
+            } else {
+                document.querySelector('#payment').classList.add("d-none");
+            }
+
+        }
+
+        initPayment();
+
+        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
+            initPayment();
+        });
+
+        //function restaurauntTime(){
+        //    const value = restaurantId.value;
+        //    const timeDropdown = document.querySelector("#Time");
+        //    const timeFrame = document.createElement("option");
+        //if (value){
+        //        if (value == 1){
+        //        timeFrame.textContent = "12:00pm";
+        //        timeDropdown.add(timeFrame);
+
+        //        timeFrame.textContent = "5:00pm";
+        //        timeDropdown.add(timeFrame);
+
+        //        timeFrame.textContent = "7:00pm";
+        //        timeDropdown.add(timeFrame);
+
+
+        //        }
+        //        if (value == 2) {
+
+        //            timeFrame.textContent = "10:00am";
+        //            timeDropdown.add(timeFrame)
+
+        //            timeFrame.textContent = "12:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "5:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "7:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //        }
+        //        if (value == 3) {
+
+        //            timeFrame.textContent = "5:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "7:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //            timeFrame.textContent = "9:00pm";
+        //            timeDropdown.add(timeFrame);
+
+        //        }
+        //}
+        //}
+
+        function offerBanquet(){
+
+           const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            const NumPeopleValue = NumPeopleQuery.value;
+            const value = restaurantId.value;
+
+
+            // might need to change, might alert after every number if using the up/down arrows
+            // also probably will not use an alert, just a placeholder atm
+            if(NumPeopleValue > 4 && value == 1){
+            alert("Would you like to consider a banquet?");
+            }
+
+
+            // setup when minimum for a banquet is given by La Oeste
+            if (NumPeopleValue > 1111 && value == 2) {
+                alert("Would you like to consider a banquet?");
+            }
+
+            // setup when minimum for a banquet is given by Mexikana
+            if (NumPeopleValue > 1111 && value == 3) {
+                alert("Would you like to consider a banquet?");
+            }
+        
+        }
+        
+    </script>
 }

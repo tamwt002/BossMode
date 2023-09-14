@@ -116,7 +116,12 @@ namespace RestaurantApp.Areas.Identity.Pages.Account
                 if (result.Succeeded)
                 {
                     _logger.LogInformation("User logged in.");
-                    return LocalRedirect(returnUrl);
+
+                    if (User.IsInRole("Staff")) { 
+                        return LocalRedirect("/admin");
+                    } else { 
+                        return LocalRedirect(returnUrl);
+                    }
                 }
                 if (result.RequiresTwoFactor)
                 {
