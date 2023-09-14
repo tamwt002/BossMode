@@ -229,6 +229,28 @@ namespace RestaurantApp.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
+            modelBuilder.Entity("RestaurantApp.Models.Banquet", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"), 1L, 1);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("RestaurantId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RestaurantId");
+
+                    b.ToTable("Banquet");
+                });
+
             modelBuilder.Entity("RestaurantApp.Models.Booking", b =>
                 {
                     b.Property<int>("Id")
@@ -365,6 +387,17 @@ namespace RestaurantApp.Migrations
                     b.HasOne("RestaurantApp.Models.Restaurant", "Restaurant")
                         .WithMany("Staffs")
                         .HasForeignKey("RestaurantId");
+
+                    b.Navigation("Restaurant");
+                });
+
+            modelBuilder.Entity("RestaurantApp.Models.Banquet", b =>
+                {
+                    b.HasOne("RestaurantApp.Models.Restaurant", "Restaurant")
+                        .WithMany()
+                        .HasForeignKey("RestaurantId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Restaurant");
                 });
