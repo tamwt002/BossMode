@@ -1,3 +1,21 @@
-﻿.h1 {
+﻿body {
+    margin-bottom: 60px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-color: transparent transparent;
+}
+
+.landing {
+    position: relative;
+    justify-items: center;
     justify-content: center;
+    height: 100%;
+    background: #C04848; /* fallback for old browsers */
+    background: linear-gradient(#263A29, #263A29), url(/img/bg.jpg);
+    /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(rgba(38, 58, 41, 0.65), rgba(38, 58, 41, 0.65)), url(/img/bg.jpg);
+    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: white; /* Set the text color to white */
+    background-size: cover;
+    background-repeat: no-repeat;
 }
