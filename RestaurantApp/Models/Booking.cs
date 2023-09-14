@@ -26,7 +26,7 @@ namespace RestaurantApp.Models
 
 		public string Phone { get; set; }
 
-		public string Address { get; set; }
+		public string? Address { get; set; }
 
 		[Display(Name = "Number of People")]
 		public int NumberOfPeople { get; set; }
