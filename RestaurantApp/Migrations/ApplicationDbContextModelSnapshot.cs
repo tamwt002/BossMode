@@ -287,7 +287,6 @@ namespace RestaurantApp.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("SpecialRequirements")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("UserId")

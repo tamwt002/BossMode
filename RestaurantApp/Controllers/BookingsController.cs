@@ -91,6 +91,8 @@ namespace RestaurantApp.Controllers
                 return RedirectToAction(nameof(Success));
             }
 
+            ViewData["Banquets"] = JsonSerializer.Serialize(_context.Banquet.ToList());
+
             var restaurants = _context.Restaurant
                 .OrderBy(c => c.Name)
                 .ToList();
