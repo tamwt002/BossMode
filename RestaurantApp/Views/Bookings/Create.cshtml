@@ -37,12 +37,10 @@
                 <div class="row">
                     <div class="col-6">
                         <select class="form-control" name="Date">
-                            <option value="01/09/2023">Mon - 01/09/2023</option>
                         </select>
                     </div>
                     <div class="col-6">
                         <select class="form-control" name="Time">
-                            <option value="5:40pm">05:40pm</option>
                         </select>
                     </div>
                 </div>
@@ -165,6 +163,7 @@
 <script>
         const restaurantId = document.querySelector("#RestaurantId");
 
+        // Payment
         function initPayment() {
             const value = restaurantId.value;
             if (value) {
@@ -189,53 +188,55 @@
             initPayment();
         });
 
-        //function restaurauntTime(){
-        //    const value = restaurantId.value;
-        //    const timeDropdown = document.querySelector("#Time");
-        //    const timeFrame = document.createElement("option");
-        //if (value){
-        //        if (value == 1){
-        //        timeFrame.textContent = "12:00pm";
-        //        timeDropdown.add(timeFrame);
+        // Date
+        const restaurants = @Html.Raw(@ViewData["Restaurants"]);
 
-        //        timeFrame.textContent = "5:00pm";
-        //        timeDropdown.add(timeFrame);
+        function initDate() { 
+            const restaurant = restaurants.find(r => r.Id == restaurantId.value);
+            const start = moment();
+            const range = [start.clone()];
+            while (range.length < 10) {
+                const date = start.add(1, 'day').clone();
+                if (restaurant.OpeningDays.split(",").includes(date.week().toString())) {
+                    range.push(date)
+                }
+            }
+            
+            const dateSelect = document.querySelector('select[name=Date]');
+            dateSelect.value = "";
+            dateSelect.innerHTML = "";
+            range.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date.format("DD/MM/YY");
+                option.textContent = date.format("ddd - DD/MM/YY");
+                dateSelect.appendChild(option);
+            });
 
-        //        timeFrame.textContent = "7:00pm";
-        //        timeDropdown.add(timeFrame);
+            const openingHours = restaurant.OpeningHours.split(",").map(h => +h);
+            const startTime = moment().startOf('day');
+            console.log(startTime);
+            const timeRange = [];
+            for (let i = 0; i < 48; i++) {
+                const time = startTime.add(0.5, 'hour').clone();
+                if (openingHours.includes(time.hour())) { 
+                    timeRange.push(time);
+                }
+            }
+            const timeSelect = document.querySelector('select[name=Time]');
+            timeSelect.value = "";
+            timeSelect.innerHTML = "";
+            timeRange.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date.format("h:mma");
+                option.textContent = date.format("h:mma");
+                timeSelect.appendChild(option);
+            });
+        }
+        initDate();
 
+        restaurantId.addEventListener('change', initDate);
 
-        //        }
-        //        if (value == 2) {
-
-        //            timeFrame.textContent = "10:00am";
-        //            timeDropdown.add(timeFrame)
-
-        //            timeFrame.textContent = "12:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //            timeFrame.textContent = "5:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //            timeFrame.textContent = "7:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //        }
-        //        if (value == 3) {
-
-        //            timeFrame.textContent = "5:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //            timeFrame.textContent = "7:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //            timeFrame.textContent = "9:00pm";
-        //            timeDropdown.add(timeFrame);
-
-        //        }
-        //}
-        //}
-
+        // Banquet
         const banquets = @Html.Raw(@ViewData["Banquets"]);
 
         function initBanquet() {
@@ -269,7 +270,7 @@
             banquteSelect.innerHTML = "";
 
 
-            for (banquet of avaliableBanquets) { 
+            for (banquet of avaliableBanquets) {
                 const option = document.createElement("option");
                 option.value = banquet.Name;
                 option.textContent = banquet.Name;
