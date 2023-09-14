@@ -207,7 +207,7 @@
             dateSelect.innerHTML = "";
             range.forEach(date => {
                 const option = document.createElement('option');
-                option.value = date.format("DD/MM/YY");
+                option.value = date.format("DD/MM/YYYY");
                 option.textContent = date.format("ddd - DD/MM/YY");
                 dateSelect.appendChild(option);
             });
