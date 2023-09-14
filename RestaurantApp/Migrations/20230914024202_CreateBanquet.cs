@@ -32,6 +32,20 @@ namespace RestaurantApp.Migrations
                 name: "IX_Banquet_RestaurantId",
                 table: "Banquet",
                 column: "RestaurantId");
+
+            migrationBuilder.InsertData(
+                table: "Banquet",
+                columns: new[] { "Name", "RestaurantId" },
+                values: new object[,] {
+                    { "Share Banquet $55PP", 1 },
+                    { "Feast Banquet $70PP", 1 },
+                    { "Banquet A", 2 },
+                    { "Banquet B", 2 },
+                    { "Papas Fritas", 3 },
+                    { "Smokey Chicken", 3 },
+                    { "Taquitos Dorados", 3 },
+                    { "Nachos", 3 },
+                });
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
