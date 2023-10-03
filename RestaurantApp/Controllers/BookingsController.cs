@@ -56,6 +56,9 @@ namespace RestaurantApp.Controllers
             var restaurants = _context.Restaurant
                 .OrderBy(c => c.Name)
                 .ToList();
+
+            ViewData["Restaurants"] = JsonSerializer.Serialize(restaurants);
+
             ViewData["restaurantList"] = new SelectList(restaurants,
                                     nameof(Restaurant.Id),
                                     nameof(Restaurant.Name));
@@ -96,6 +99,9 @@ namespace RestaurantApp.Controllers
             var restaurants = _context.Restaurant
                 .OrderBy(c => c.Name)
                 .ToList();
+
+            ViewData["Restaurants"] = JsonSerializer.Serialize(restaurants);
+
             ViewData["restaurantList"] = new SelectList(restaurants,
                                     nameof(Restaurant.Id),
                                     nameof(Restaurant.Name));
