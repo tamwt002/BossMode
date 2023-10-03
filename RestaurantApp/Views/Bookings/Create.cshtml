@@ -108,7 +108,7 @@
             </h4>
 
             <div class="mb-4">
-                <input asp-for="NumberOfPeople" class="form-control" value="1" />
+                <input asp-for="NumberOfPeople" class="form-control" value="1" type="number" min="1" max="12" />
                 <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
             </div>
 
