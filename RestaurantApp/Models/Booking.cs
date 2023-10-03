@@ -35,7 +35,7 @@ namespace RestaurantApp.Models
 		public string? SpecialRequirements { get; set; }
 
 		[NotMapped]
-		public List<string> SpecialRequirementList
+		public List<string>? SpecialRequirementList
 		{
 			get { return SpecialRequirements == null ? new List<string>() : SpecialRequirements.Split(",").ToList(); }
 			set { SpecialRequirements = string.Join(",", value); }

@@ -49,7 +49,7 @@ namespace RestaurantApp.Models
                 {
                     await roleStore.CreateAsync(new IdentityRole { Name = "Staff", NormalizedName = "Staff" });
                 }
-                
+           
                 foreach (ApplicationUser user in users)
                 {
                     if (!context.Users.Any(u => u.Email == user.Email))
