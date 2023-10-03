@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Create";
+  
 
     string[] specialRequirements = {
         "Birthday",
@@ -13,6 +14,7 @@
         "First Time Visiting"
     };
 }
+
 
 <h1 class="text-center">Make A Booking</h1>
 
@@ -155,6 +157,34 @@
             </div>
         </div>
     </div>
+
+    <style>
+        h1 {
+            color: white;
+        }
+
+        .col-6 {
+            color: white;
+        }
+        .mb-4{
+            color:white;
+        }
+        body{
+            position: relative;
+            justify-items: center;
+            justify-content: center;
+            height: 100%;
+            background: #C04848; /* fallback for old browsers */
+            background: linear-gradient(#263A29, #263A29), url(/img/bg.jpg);
+            /* Chrome 10-25, Safari 5.1-6 */
+            background: linear-gradient(rgba(38, 58, 41, 0.65), rgba(38, 58, 41, 0.65)), url(/img/bg.jpg);
+            /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+            color: black; /* Set the text color to white */
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+    </style>
 </form>
 
 @section Scripts {

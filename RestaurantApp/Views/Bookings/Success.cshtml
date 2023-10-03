@@ -1,8 +1,44 @@
-﻿@page
-@{
+﻿
 
+@page
+@{
+    Layout = "_Home";
 }
 
-<h1 class="text-center">
-    Thanks For You Booking!
-</h1>
+<style>
+   
+   
+</style>
+
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light box-shadow bg-black">
+        <div class="container-fluid">
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1 right-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" href="/">Home</a>
+                    </li>
+                </ul>
+                <partial name="_LoginPartial.white" />
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="row">
+    <h1 class="text-center">
+        Thank you for dining with Soylent Green Ventures!
+    </h1>
+</div>
+
+
+<div class="footer text-center" style="margin-top: 200px;">
+    <p>
+        <!-- the below script gets the current year -->
+        &copy;
+        <script>
+            document.write(new Date().getFullYear())
+        </script>
+        Soylent Green Ventures | ABN 00 111 222
+    </p>
+</div>
