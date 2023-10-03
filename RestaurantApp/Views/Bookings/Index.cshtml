@@ -25,11 +25,17 @@
 
 <center><h1 class="p-5">Bookings List</h1></center>
 <div class="row col-6 p-1">
+    @{
+        int rowNumber = 0;
+    }
+    @foreach (var item in Model)
+        rowNumber++;
+ 
     <div class="col-4">
         <p class="bg-dark p-2 shadow-sm"><b>Visits This Month:</b></p>
     </div>
     <div class="col-3">
-        <p class="bg-dark p-2 shadow-sm"><b>Total Visits:</b></p>
+        <p class="bg-dark p-2 shadow-sm"><b>Total Visits: @rowNumber</b></p>
     </div>
     <div class="col-1">
         <a class="btn btn-success">Edit</a>
@@ -65,7 +71,9 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+        
+@foreach (var item in Model) 
+       {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.FirstName)
