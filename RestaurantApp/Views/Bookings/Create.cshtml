@@ -2,22 +2,32 @@
 
 @{
     ViewData["Title"] = "Create";
+
+    string[] specialRequirements = {
+        "Birthday",
+        "Highchair",
+        "Dietary Requirement",
+        "Bringing a Gift Card",
+        "Disabled Access",
+        "Pram",
+        "First Time Visiting"
+    };
 }
 
 <h1 class="text-center">Make A Booking</h1>
 
 <hr />
-<div class="row justify-content-center py-4">
-    <div class="col-md-6">
-        <form asp-action="Create">
+<form asp-action="Create">
+    <div class="row justify-content-center py-4">
+        <div class="col-md-6">
             <h4 class="form-header p-2 bg-secondary-subtle">
                 Restaurant
             </h4>
 
             <div class="mb-4">
                 <select asp-for="RestaurantId" class="form-select" asp-items="ViewBag.restaurantList" value="@ViewBag.RestaurantId">
-                    <option value="">Select Restaurant...</option>
                 </select>
+                <span asp-validation-for="RestaurantId" class="text-danger"></span>
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
@@ -27,12 +37,10 @@
                 <div class="row">
                     <div class="col-6">
                         <select class="form-control" name="Date">
-                            <option value="01/09/2023">Mon - 01/09/2023</option>
                         </select>
                     </div>
                     <div class="col-6">
                         <select class="form-control" name="Time">
-                            <option value="5:40pm">05:40pm</option>
                         </select>
                     </div>
                 </div>
@@ -40,67 +48,238 @@
             </div>
 
             <h4 class="form-header p-2 bg-secondary-subtle">
-                Yor Information
+                Your Information
             </h4>
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="mb-4">
-                <label asp-for="FirstName" class="control-label"></label>
-                <input asp-for="FirstName" class="form-control" />
-                <span asp-validation-for="FirstName" class="text-danger"></span>
+                <div class="row">
+                    <div class="col-6">
+                        <label asp-for="FirstName" class="control-label">First Name</label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger"></span>
+                    </div>
+                    <div class="col-6">
+                        <label asp-for="LastName" class="control-label">Last Name</label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger"></span>
+                    </div>
+                </div>
             </div>
             <div class="mb-4">
-                <label asp-for="LastName" class="control-label"></label>
-                <input asp-for="LastName" class="form-control" />
-                <span asp-validation-for="LastName" class="text-danger"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="Phone" class="control-label"></label>
+                <label asp-for="Phone" class="control-label">Phone Number</label>
                 <input asp-for="Phone" class="form-control" />
                 <span asp-validation-for="Phone" class="text-danger"></span>
             </div>
             <div class="mb-4">
-                <label asp-for="Address" class="control-label"></label>
+                <label asp-for="Address" class="control-label">Address</label>
                 <input asp-for="Address" class="form-control" />
                 <span asp-validation-for="Address" class="text-danger"></span>
             </div>
-            <div class="mb-4">
-                <label asp-for="NumberOfPeople" class="control-label"></label>
-                <input asp-for="NumberOfPeople" class="form-control" />
-                <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
-            </div>
- 
 
             <h4 class="form-header p-2 bg-secondary-subtle">
-                Payment
+                Special Requirements
             </h4>
 
             <div class="mb-4">
-                <label for="CardName" class="control-label">Cardholder Name</label>
-                <input class="form-control" id="CardName" type="text"  placeholder="John Smith">
-            </div>
-
-            <div class="mb-4">
-                <label for="CardNo" class="control-label">Card Number</label>
-                <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
-            </div>
-
-            <div class="mb-4">
-                <label for="ExpireDate" class="control-label">Expire Date</label>
-                <input class="form-control" id="ExpireDate" type="text" placeholder="xx/xx" />
-            </div>
-
-            <div class="mb-4">
-                <label for="CVV" class="control-label">CVV/CVC</label>
-                <input class="form-control" id="CVV" type="text" />
+                <div class="row">
+                    @{int i = 0;}
+                    @foreach (var item in specialRequirements)
+                    {
+                        <div class="col-6">
+                            <div class="form-check">
+                                <input name="SpecialRequirementList" class="form-check-input" type="checkbox" value="@item" id="special-requirements-@i">
+                                <label class="form-check-label" for="special-requirements-@i">
+                                    @item
+                                </label>
+                            </div>
+                        </div>
+                        i++;
+                    }
+                </div>
             </div>
 
             <div class="mb-4">
                 <input type="submit" value="Submit" class="btn btn-primary" />
             </div>
-        </form>
+        </div>
+        <div class="col-md-6">
+            <h4 class="form-header p-2 bg-secondary-subtle">
+                Number Of People
+            </h4>
+
+            <div class="mb-4">
+                <input asp-for="NumberOfPeople" class="form-control" value="1" />
+                <span asp-validation-for="NumberOfPeople" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4 d-none" id="banquet-control">
+                <label asp-for="Banquet" class="control-label">Banquet</label>
+                <select asp-for="Banquet" class="form-control">
+                </select>
+                <span asp-validation-for="Banquet" class="text-danger"></span>
+            </div>
+
+            <div id="payment" class="d-none">
+
+                <h4 class="form-header p-2 bg-secondary-subtle">
+                    Payment
+                </h4>
+
+                <div class="mb-4">
+                   <h5>Booking Fee: $<span id="booking-fee"></span></h5>
+                </div>
+
+                <div class="mb-4">
+                    <label for="CardName" class="control-label">Cardholder Name</label>
+                    <input class="form-control" id="CardName" type="text" placeholder="John Smith">
+                </div>
+
+                <div class="mb-4">
+                    <label for="CardNo" class="control-label">Card Number</label>
+                    <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
+                </div>
+
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="ExpireDate" class="control-label">Expire Date</label>
+                            <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
+                        </div>
+                        <div class="col-6">
+                            <label for="CVV" class="control-label">CVV/CVC</label>
+                            <input class="form-control" id="CVV" type="text" />
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
     </div>
-</div>
+</form>
 
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+<script>
+        const restaurantId = document.querySelector("#RestaurantId");
+
+        // Payment
+        function initPayment() {
+            const value = restaurantId.value;
+            if (value) {
+                const bookingFee = document.querySelector('#booking-fee');
+                if (value == 1) {
+                    bookingFee.textContent = "75";
+                } else if (value == 2) {
+                    bookingFee.textContent = "100";
+                } else if (value == 3) {
+                    bookingFee.textContent = "100";
+                }
+                document.querySelector('#payment').classList.remove("d-none");
+            } else {
+                document.querySelector('#payment').classList.add("d-none");
+            }
+
+        }
+
+        initPayment();
+
+        document.querySelector("#RestaurantId").addEventListener('change', (event) => {
+            initPayment();
+        });
+
+        // Date
+        const restaurants = @Html.Raw(@ViewData["Restaurants"]);
+
+        function initDate() { 
+            const restaurant = restaurants.find(r => r.Id == restaurantId.value);
+            const start = moment();
+            const range = [start.clone()];
+            while (range.length < 10) {
+                const date = start.add(1, 'day').clone();
+                if (restaurant.OpeningDays.split(",").includes(date.week().toString())) {
+                    range.push(date)
+                }
+            }
+            
+            const dateSelect = document.querySelector('select[name=Date]');
+            dateSelect.value = "";
+            dateSelect.innerHTML = "";
+            range.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date.format("DD/MM/YYYY");
+                option.textContent = date.format("ddd - DD/MM/YY");
+                dateSelect.appendChild(option);
+            });
+
+            const openingHours = restaurant.OpeningHours.split(",").map(h => +h);
+            const startTime = moment().startOf('day');
+            console.log(startTime);
+            const timeRange = [];
+            for (let i = 0; i < 48; i++) {
+                const time = startTime.add(0.5, 'hour').clone();
+                if (openingHours.includes(time.hour())) { 
+                    timeRange.push(time);
+                }
+            }
+            const timeSelect = document.querySelector('select[name=Time]');
+            timeSelect.value = "";
+            timeSelect.innerHTML = "";
+            timeRange.forEach(date => {
+                const option = document.createElement('option');
+                option.value = date.format("h:mma");
+                option.textContent = date.format("h:mma");
+                timeSelect.appendChild(option);
+            });
+        }
+        initDate();
+
+        restaurantId.addEventListener('change', initDate);
+
+        // Banquet
+        const banquets = @Html.Raw(@ViewData["Banquets"]);
+
+        function initBanquet() {
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            NumPeopleQuery.addEventListener('change', offerBanquet);
+
+            restaurantId.addEventListener('change', () => {
+                NumPeopleQuery.value = 1;
+                offerBanquet();
+            });
+        }
+
+        initBanquet();
+
+
+        function offerBanquet(event){
+            const NumPeopleQuery = document.querySelector("#NumberOfPeople");
+            const NumPeopleValue = NumPeopleQuery.value;
+
+            const banquetControl = document.querySelector('#banquet-control');
+
+            if (NumPeopleValue < 5) {
+                banquetControl.classList.add('d-none');
+                return;
+            }
+
+            const avaliableBanquets = banquets.filter(b => b.RestaurantId == restaurantId.value);
+
+            const banquteSelect = document.querySelector('#Banquet');
+            banquteSelect.value = "";
+            banquteSelect.innerHTML = "";
+
+
+            for (banquet of avaliableBanquets) {
+                const option = document.createElement("option");
+                option.value = banquet.Name;
+                option.textContent = banquet.Name;
+                banquteSelect.appendChild(option);
+            }
+
+            banquetControl.classList.remove('d-none');
+        }
+
+
+</script>
 }

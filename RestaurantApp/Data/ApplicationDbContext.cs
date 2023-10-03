@@ -8,6 +8,7 @@ public class ApplicationDbContext : IdentityDbContext<Models.ApplicationUser>
     public DbSet<Models.Booking> Booking { get; set; }
     public DbSet<Models.Restaurant> Restaurant{ get; set; }
     public DbSet<Models.ApplicationUser> ApplicationUser { get; set; }
+    public DbSet<Models.Banquet> Banquet { get; set; }
 
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options)
         : base(options)

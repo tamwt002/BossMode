@@ -9,8 +9,11 @@
 
   <ItemGroup>
     <None Remove="Controllers\Admin\" />
-    <None Remove="Views\AdminHome\" />
-    <None Remove="Views\AdminBookings\" />
+    <None Remove="Views\Admin\" />
+    <None Remove="Views\Admin\Home\" />
+    <None Remove="Views\Admin\Bookings\" />
+    <None Remove="Views\Admin\Restaurants\" />
+    <None Remove="Views\Admin\Banquets\" />
   </ItemGroup>
   <ItemGroup>
     <None Update="app.db" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
@@ -33,7 +36,10 @@
 
   <ItemGroup>
     <Folder Include="Controllers\Admin\" />
-    <Folder Include="Views\AdminHome\" />
-    <Folder Include="Views\AdminBookings\" />
+    <Folder Include="Views\Admin\" />
+    <Folder Include="Views\Admin\Home\" />
+    <Folder Include="Views\Admin\Bookings\" />
+    <Folder Include="Views\Admin\Restaurants\" />
+    <Folder Include="Views\Admin\Banquets\" />
   </ItemGroup>
 </Project>
