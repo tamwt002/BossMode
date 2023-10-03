@@ -107,6 +107,20 @@ namespace RestaurantApp.Controllers.Admin
             return RedirectToAction(nameof(Index));
         }
 
+        [HttpPost]
+        [Route("{id}/confirm_visit")]
+        public async Task<IActionResult> ConfirmVisit(string id, string UserId) {
+            var visit = new Visit
+            {
+                UserId = UserId
+            };
+
+            _context.Add(visit);
+            await _context.SaveChangesAsync();
+            
+            return RedirectToAction(nameof(Index));
+        }
+
         private bool ApplicationUserExists(string id)
         {
           return (_context.ApplicationUser?.Any(e => e.Id == id)).GetValueOrDefault();
