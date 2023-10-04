@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using RestaurantApp.Data;
 using RestaurantApp.Models;
+using RestaurantApp.ViewModels;
 
 namespace RestaurantApp.Controllers.Admin
 {
@@ -24,7 +25,15 @@ namespace RestaurantApp.Controllers.Admin
         [Route("")]
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.ApplicationUser.Include(a => a.Restaurant);
+            DateTime currentDateTime = DateTime.Now;
+            DateTime startDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
+            DateTime endDate = startDate.AddMonths(1).AddSeconds(-1);
+
+            var applicationDbContext = _context.ApplicationUser.Include(a => a.Restaurant).Select(c => new AdminCustomerDetailViewModel {
+                Customer = c,
+                VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= startDate && v.VisitedAt <= endDate).ToList(),
+            });
+
             return View("~/Views/Admin/Customers/Index.cshtml", await applicationDbContext.ToListAsync());
         }
 
@@ -85,7 +94,6 @@ namespace RestaurantApp.Controllers.Admin
             user.LastName = model.LastName;
             user.PhoneNumber = model.PhoneNumber;
             user.Point = model.Point;
-            user.Membership = model.Membership;
 
             try
             {

@@ -1,4 +1,4 @@
-@model IEnumerable<RestaurantApp.Models.ApplicationUser>
+@model IEnumerable<RestaurantApp.ViewModels.AdminCustomerDetailViewModel>
 
 @{
     Layout = "_Admin";
@@ -14,46 +14,68 @@
                 Name
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.PhoneNumber)
+                @Html.DisplayNameFor(model => model.Customer.PhoneNumber)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Email)
+                @Html.DisplayNameFor(model => model.Customer.Email)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Point)
+                @Html.DisplayNameFor(model => model.Customer.Point)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Membership)
+                Visits This Month
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Customer.Membership)
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.FirstName) @Html.DisplayFor(modelItem => item.LastName)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.PhoneNumber)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Email)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Point)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Membership)
-            </td>
-            <td>
-                <a class="btn btn-primary btn-sm" href="/admin/customers/edit/@item.Id">Edit</a>
-                <form class="d-inline" method="post" action="/admin/customers/@item.Id/confirm_visit">
-                    <input type="hidden" name="UserId" value="@item.Id" />
-                    <button class="btn btn-secondary btn-sm" href="/admin/customers/edit/@item.Id">Confirm Visit</button>
-                </form>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Customer.FirstName) @Html.DisplayFor(modelItem => item.Customer.LastName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Customer.PhoneNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Customer.Email)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Customer.Point)
+                </td>
+                <td>
+                    @item.VisitsThisMonth.Count()
+                </td>
+                <td>
+                    @if (item.VisitsThisMonth.Count() < 2)
+                    {
+                        <span>Normal</span>
+                    }
+                    else if (item.VisitsThisMonth.Count() < 3)
+                    {
+                        <span>Bronze</span>
+                    }
+                    else if (item.VisitsThisMonth.Count() < 4)
+                    {
+                        <span>Silver</span>
+                    }
+                    else
+                    {
+                        <span>Gold</span>
+                    }
+                </td>
+                <td>
+                    <a class="btn btn-primary btn-sm" href="/admin/customers/edit/@item.Customer.Id">Edit</a>
+                    <form class="d-inline" method="post" action="/admin/customers/@item.Customer.Id/confirm_visit">
+                        <input type="hidden" name="UserId" value="@item.Customer.Id" />
+                        <button class="btn btn-secondary btn-sm" href="/admin/customers/edit/@item.Customer.Id">Confirm Visit</button>
+                    </form>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

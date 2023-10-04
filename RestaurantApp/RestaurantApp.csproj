@@ -15,6 +15,7 @@
     <None Remove="Views\Admin\Restaurants\" />
     <None Remove="Views\Admin\Banquets\" />
     <None Remove="Views\Admin\Customers\" />
+    <None Remove="ViewModels\" />
   </ItemGroup>
   <ItemGroup>
     <None Update="app.db" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
@@ -43,5 +44,6 @@
     <Folder Include="Views\Admin\Restaurants\" />
     <Folder Include="Views\Admin\Banquets\" />
     <Folder Include="Views\Admin\Customers\" />
+    <Folder Include="ViewModels\" />
   </ItemGroup>
 </Project>

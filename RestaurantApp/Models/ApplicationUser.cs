@@ -19,5 +19,7 @@ namespace RestaurantApp.Models
         public string Membership { get; set; } = "normal";
 
 		public virtual Restaurant? Restaurant { get; set; } = null;
+
+        public List<Visit> Visits { get; set; }
     }
 }
