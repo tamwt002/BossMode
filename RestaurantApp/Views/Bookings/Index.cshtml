@@ -1,4 +1,13 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
 @model IEnumerable<RestaurantApp.Models.Booking>
+@{
+    // get the loggedin user id 
+    var visitsThisMonth = Model.Where(b => b.DateTime.Month == DateTime.Today.Month).Count();
+    var totalVisits = Model.Count();
+}
 
 @{
     Layout = "_Home";
@@ -25,11 +34,17 @@
 
 <center><h1 class="p-5">Bookings List</h1></center>
 <div class="row col-6 p-1">
+    @{
+        int rowNumber = 0;
+    }
+    @foreach (var item in Model)
+        rowNumber++;
+ 
     <div class="col-4">
-        <p class="bg-dark p-2 shadow-sm"><b>Visits This Month:</b></p>
+        <p class="bg-dark p-2 shadow-sm"><b>Visits This Month:@visitsThisMonth</b></p>
     </div>
     <div class="col-3">
-        <p class="bg-dark p-2 shadow-sm"><b>Total Visits:</b></p>
+        <p class="bg-dark p-2 shadow-sm"><b>Total Visits: @total</b></p>
     </div>
     <div class="col-1">
         <a class="btn btn-success">Edit</a>
@@ -65,7 +80,9 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+        
+@foreach (var item in Model) 
+       {
         <tr>
             <td>
                 @Html.DisplayFor(modelItem => item.FirstName)
@@ -87,11 +104,6 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Restaurant.Name)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-success">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger">Delete</a>
             </td>
         </tr>
 }
