@@ -1,4 +1,13 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
 @model IEnumerable<RestaurantApp.Models.Booking>
+@{
+    // get the loggedin user id 
+    var visitsThisMonth = Model.Where(b => b.DateTime.Month == DateTime.Today.Month).Count();
+    var totalVisits = Model.Count();
+}
 
 @{
     Layout = "_Home";
@@ -32,10 +41,10 @@
         rowNumber++;
  
     <div class="col-4">
-        <p class="bg-dark p-2 shadow-sm"><b>Visits This Month:</b></p>
+        <p class="bg-dark p-2 shadow-sm"><b>Visits This Month:@visitsThisMonth</b></p>
     </div>
     <div class="col-3">
-        <p class="bg-dark p-2 shadow-sm"><b>Total Visits: @rowNumber</b></p>
+        <p class="bg-dark p-2 shadow-sm"><b>Total Visits: @total</b></p>
     </div>
     <div class="col-1">
         <a class="btn btn-success">Edit</a>
