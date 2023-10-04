@@ -26,12 +26,15 @@ namespace RestaurantApp.Controllers.Admin
         public async Task<IActionResult> Index()
         {
             DateTime currentDateTime = DateTime.Now;
-            DateTime startDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
-            DateTime endDate = startDate.AddMonths(1).AddSeconds(-1);
+            DateTime thisMonthStartDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
+            DateTime thisMonthEndDate = thisMonthStartDate.AddMonths(1).AddSeconds(-1);
+            DateTime lastMonthStartDate = thisMonthStartDate.AddMonths(-1).AddSeconds(-1);
+            DateTime lastMonthEnDate = lastMonthStartDate.AddMonths(1).AddSeconds(-1);
 
             var applicationDbContext = _context.ApplicationUser.Include(a => a.Restaurant).Select(c => new AdminCustomerDetailViewModel {
                 Customer = c,
-                VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= startDate && v.VisitedAt <= endDate).ToList(),
+                VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= thisMonthStartDate && v.VisitedAt <= thisMonthEndDate).ToList(),
+                VisitsLastMonth = c.Visits.Where(v => v.VisitedAt >= lastMonthStartDate && v.VisitedAt <= lastMonthEnDate).ToList(),
             });
 
             return View("~/Views/Admin/Customers/Index.cshtml", await applicationDbContext.ToListAsync());

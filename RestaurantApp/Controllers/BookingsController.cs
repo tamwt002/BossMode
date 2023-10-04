@@ -23,7 +23,19 @@ namespace RestaurantApp.Controllers
         // GET: Bookings
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.Booking.Include(b => b.Restaurant);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.UserId == userId);
+
+            DateTime currentDateTime = DateTime.Now;
+            DateTime startDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
+            DateTime endDate = startDate.AddMonths(1).AddSeconds(-1);
+
+            ViewBag.visitsThisMonth = _context.Visit.Where(v => v.VisitedAt >= startDate && v.VisitedAt <= endDate)
+                .Where(v => v.UserId == userId)
+                .Count();
+            ViewBag.totalVisits = _context.Visit.Where(v => v.UserId == userId).Count();
+
             return View(await applicationDbContext.ToListAsync());
         }
 
