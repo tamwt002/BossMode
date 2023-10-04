@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -23,7 +24,7 @@ namespace RestaurantApp.Controllers.Admin
 
         // GET: Customers
         [Route("")]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? SearchText)
         {
             DateTime currentDateTime = DateTime.Now;
             DateTime thisMonthStartDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
@@ -31,11 +32,26 @@ namespace RestaurantApp.Controllers.Admin
             DateTime lastMonthStartDate = thisMonthStartDate.AddMonths(-1).AddSeconds(-1);
             DateTime lastMonthEnDate = lastMonthStartDate.AddMonths(1).AddSeconds(-1);
 
-            var applicationDbContext = _context.ApplicationUser.Include(a => a.Restaurant).Select(c => new AdminCustomerDetailViewModel {
-                Customer = c,
-                VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= thisMonthStartDate && v.VisitedAt <= thisMonthEndDate).ToList(),
-                VisitsLastMonth = c.Visits.Where(v => v.VisitedAt >= lastMonthStartDate && v.VisitedAt <= lastMonthEnDate).ToList(),
-            });
+            var applicationDbContext = _context.ApplicationUser.Include(a => a.Restaurant)
+                .Select(c => new AdminCustomerDetailViewModel {
+                    Customer = c,
+                    VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= thisMonthStartDate && v.VisitedAt <= thisMonthEndDate).ToList(),
+                    VisitsLastMonth = c.Visits.Where(v => v.VisitedAt >= lastMonthStartDate && v.VisitedAt <= lastMonthEnDate).ToList(),
+                });
+
+            if (!string.IsNullOrWhiteSpace(SearchText)) {
+                applicationDbContext = applicationDbContext
+                    .Where(c => 
+                        c.Customer.FirstName.ToLower().Contains(SearchText.ToLower()) ||
+                        c.Customer.LastName.ToLower().Contains(SearchText.ToLower()) ||
+                        c.Customer.Email.ToLower().Contains(SearchText.ToLower()) ||
+                        c.Customer.PhoneNumber.Contains(SearchText)
+                    );
+
+                ViewBag.SearchText = SearchText;
+            }
+
+
 
             return View("~/Views/Admin/Customers/Index.cshtml", await applicationDbContext.ToListAsync());
         }

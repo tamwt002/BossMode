@@ -7,6 +7,19 @@
 
 <h1>Customers</h1>
 
+<hr />
+
+<form method="get" asp-action="Index">
+    <div class="row mb-4">
+        <div class="col-4">
+            <input name="SearchText" type="text" class="form-control" id="search-text" value="@ViewData["SearchText"]" placeholder="Search by name, phone and email" />
+        </div>
+        <div class="col-3">
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </div>
+</form>
+
 <table class="table">
     <thead>
         <tr>
