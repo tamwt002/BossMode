@@ -93,11 +93,16 @@
         </div>
     </div>
 
+
+
     <p class="text-center mt-4">
+        <button id="openLaOeste" class="booking btn btn-success btn-lg">Open Menu</button>
         <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="2" class="booking btn btn-success btn-lg">
             MAKE A BOOKING
         </a>
     </p>
+
+
 </section>
 
 
@@ -136,4 +141,14 @@
         </div>
     </div>
 </footer>
+
+<script>
+    document.getElementById("openLaOeste").addEventListener("click", function () {
+        const LaOesteUrl = "/img/LaOesteMenu.pdf";
+
+        window.open(LaOesteUrl, "_blank");
+    });
+
+</script>
+
 
