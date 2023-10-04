@@ -33,6 +33,7 @@ body {
     scrollbar-width: none;
     -ms-overflow-style: none;
     scrollbar-color: transparent transparent;
+
 }
 body::-webkit-scrollbar {
     width: 0em;
