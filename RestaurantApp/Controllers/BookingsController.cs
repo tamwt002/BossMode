@@ -28,12 +28,17 @@ namespace RestaurantApp.Controllers
             var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.UserId == userId);
 
             DateTime currentDateTime = DateTime.Now;
-            DateTime startDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
-            DateTime endDate = startDate.AddMonths(1).AddSeconds(-1);
+            DateTime thisMonthStartDate = new DateTime(currentDateTime.Year, currentDateTime.Month, 1);
+            DateTime thisMonthEndDate = thisMonthStartDate.AddMonths(1).AddSeconds(-1);
+            DateTime lastMonthStartDate = thisMonthStartDate.AddMonths(-1).AddSeconds(-1);
+            DateTime lastMonthEnDate = lastMonthStartDate.AddMonths(1).AddSeconds(-1);
 
-            ViewBag.visitsThisMonth = _context.Visit.Where(v => v.VisitedAt >= startDate && v.VisitedAt <= endDate)
-                .Where(v => v.UserId == userId)
-                .Count();
+            ViewBag.visitsThisMonth = _context.Visit.Where(v => v.VisitedAt >= thisMonthStartDate && v.VisitedAt <= thisMonthEndDate)
+                .Where(v => v.UserId == userId).ToList();
+
+            ViewBag.visitsLastMonth = _context.Visit.Where(v => v.VisitedAt >= lastMonthStartDate && v.VisitedAt <= lastMonthEnDate)
+                .Where(v => v.UserId == userId).ToList();
+
             ViewBag.totalVisits = _context.Visit.Where(v => v.UserId == userId).Count();
 
             return View(await applicationDbContext.ToListAsync());
