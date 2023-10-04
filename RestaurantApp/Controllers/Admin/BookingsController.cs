@@ -63,6 +63,25 @@ namespace RestaurantApp.Controllers.Admin
             return View(booking);
         }
 
+        // POST: Banquets/Delete/5
+        [Route("delete/{id}")]
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            if (_context.Booking == null)
+            {
+                return Problem("Entity set 'ApplicationDbContext.Booking'  is null.");
+            }
+            var booking = await _context.Booking.FindAsync(id);
+            if (booking != null)
+            {
+                _context.Booking.Remove(booking);
+            }
+
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
         private bool BookingExists(int id)
         {
           return (_context.Booking?.Any(e => e.Id == id)).GetValueOrDefault();

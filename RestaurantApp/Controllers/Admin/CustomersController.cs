@@ -37,7 +37,8 @@ namespace RestaurantApp.Controllers.Admin
                     Customer = c,
                     VisitsThisMonth = c.Visits.Where(v => v.VisitedAt >= thisMonthStartDate && v.VisitedAt <= thisMonthEndDate).ToList(),
                     VisitsLastMonth = c.Visits.Where(v => v.VisitedAt >= lastMonthStartDate && v.VisitedAt <= lastMonthEnDate).ToList(),
-                });
+                })
+                .Where(c => !c.Customer.Email.StartsWith("manager_"));
 
             if (!string.IsNullOrWhiteSpace(SearchText)) {
                 applicationDbContext = applicationDbContext
