@@ -193,10 +193,10 @@
         function initDate() {
             const restaurant = restaurants.find(r => r.Id == restaurantId.value);
             const start = moment();
-            const range = [start.clone()];
+            const range = [];
             while (range.length < 10) {
                 const date = start.add(1, 'day').clone();
-                if (restaurant.OpeningDays.split(",").includes(date.week().toString())) {
+                if (restaurant.OpeningDays.split(",").includes(date.format('E'))) {
                     range.push(date)
                 }
             }
