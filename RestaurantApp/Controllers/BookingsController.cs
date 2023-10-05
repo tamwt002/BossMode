@@ -24,6 +24,7 @@ namespace RestaurantApp.Controllers
         public async Task<IActionResult> Index()
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var user = _context.ApplicationUser.Find(userId);
 
             var applicationDbContext = _context.Booking.Include(b => b.Restaurant).Where(b => b.UserId == userId);
 
@@ -40,6 +41,8 @@ namespace RestaurantApp.Controllers
                 .Where(v => v.UserId == userId).ToList();
 
             ViewBag.totalVisits = _context.Visit.Where(v => v.UserId == userId).Count();
+
+            ViewBag.points = user.Point;
 
             return View(await applicationDbContext.ToListAsync());
         }
