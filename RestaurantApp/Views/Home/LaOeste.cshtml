@@ -1,4 +1,8 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
     Layout = "_LaOeste";
 
     ViewData["Title"] = "LAOESTE RESTAURANT";
@@ -8,7 +12,7 @@
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light box-shadow bg-success">
         <div class="container-fluid">
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                
+
                 <ul class="navbar-nav center-nav">
                     <li class="nav-item">
                         <a class="nav-link text-white" asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="2">Book Now</a>
@@ -18,7 +22,7 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="/">Home</a>
                     </li>
-                    <li class="nav-item"> 
+                    <li class="nav-item">
                         <a class="nav-link text-white" href="#dishes">Dishes</a>
                     </li>
                     <li class="nav-item">
@@ -27,10 +31,16 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="#contact">Contact</a>
                     </li>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/bookings">My Bookings</a>
+                        </li>
+                    }
                 </ul>
 
                 <partial name="_LoginPartial.white" />
-                
+
             </div>
         </div>
     </nav>
@@ -104,7 +114,7 @@
     </style>
 
     <p class="text-center mt-4">
-        
+
         <a asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="2" class="booking btn btn-success btn-lg">
             MAKE A BOOKING
         </a>
@@ -134,17 +144,23 @@
         </div>
 
         <div>
+            <h4>Contact Details</h4>
+            <p>Email: LaOeste@SGV.com </p>
+            <p>Phone: 000000000000</p>
+        </div>
+
+        <div>
             <h3>
                 Sittings
             </h3>
             <p>
                 Brunch 10AM - 12PM
                 <br />
-                Lunch 12 - 2PM
+                Lunch 12AM - 2PM
                 <br />
-                First dinner 5 - 7PM
+                First dinner 5AM - 7PM
                 <br />
-                Second dinner 7 - 9PM
+                Second dinner 7AM - 9PM
             </p>
         </div>
     </div>

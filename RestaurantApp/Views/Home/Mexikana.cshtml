@@ -1,6 +1,10 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
     Layout = "_Mexikana";
-    ViewData["Title"] = "Mexikana"; 
+    ViewData["Title"] = "Mexikana";
 }
 
 <header>
@@ -25,6 +29,12 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="#contact">Contact</a>
                     </li>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/bookings">My Bookings</a>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial.white" />
             </div>
@@ -113,11 +123,11 @@
         <div>
             <h4>Sittings</h4>
             <p>
-                First Dinner: 5pm - 7pm
+                First Dinner: 5PM - 7PM
                 <br/>
-                Second Dinner: 7pm - 9pm
+                Second Dinner: 7PM - 9PM
                 <br/>
-                Last Dinner: 9pm - 11pm
+                Last Dinner: 9PM - 11PM
             </p>
         </div>
         <div>
@@ -140,5 +150,5 @@
     });
 </script>
 
-   
+
 

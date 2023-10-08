@@ -1,6 +1,21 @@
 ﻿/* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
 for details on configuring this project to bundle and minify static web assets. */
 
+body {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: #c04848; /* fallback for old browsers */
+  background: linear-gradient(#263a29, #263a29), url(/img/bg.jpg);
+  /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(rgba(38, 58, 41, 0.65), rgba(38, 58, 41, 0.65)),
+    url(/img/bg.jpg);
+  /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+  color: black; /* Set the text color to white */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
 a.navbar-brand {
   white-space: normal;
   text-align: center;
@@ -17,7 +32,8 @@ a {
   border-color: #1861ac;
 }
 
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
   color: #fff;
   background-color: #1b6ec2;
   border-color: #1861ac;
@@ -31,7 +47,7 @@ a {
 }
 
 .box-shadow {
-  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
 }
 
 button.accept-policy {
@@ -40,10 +56,7 @@ button.accept-policy {
 }
 
 .footer {
-  position: absolute;
-  bottom: 0;
   width: 100%;
   white-space: nowrap;
   line-height: 60px;
 }
-

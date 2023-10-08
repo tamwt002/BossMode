@@ -1,4 +1,8 @@
-﻿@{
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+@{
     Layout = "_BambooLeaf";
 
     ViewData["Title"] = "BAMBOOLEAF RESTAURANT";
@@ -10,7 +14,8 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav center-nav">
                     <li class="nav-item">
-                        <a class="nav-link text-white" asp-controller="Bookings" asp-action="Create" asp-route-restaurantId="1">Book Now</a>
+                        <a class="nav-link text-white" asp-controller="Bookings" asp-action="Create"
+                            asp-route-restaurantId="1">Book Now</a>
                     </li>
                 </ul>
                 <ul class="navbar-nav flex-grow-1 right-nav">
@@ -26,6 +31,12 @@
                     <li class="nav-item">
                         <a class="nav-link text-white" href="#contact">Contact</a>
                     </li>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/bookings">My Bookings</a>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial.white" />
             </div>
@@ -54,7 +65,7 @@
         <img class="rounded" src="/img/bambooleaf-dish3.jpeg" />
     </div>
 
- </section>
+</section>
 
 <section id="menu" class="menu bg-body-tertiary">
     <h2 class="text-center">Banquets</h2>
@@ -65,8 +76,9 @@
             </h3>
             <div>(min 4 people)</div>
             <ul>
-                <li><span class="imgText"><a href="/img/bambooleaf-dish1.jpeg" target="_blank">Satay Chicken </a></span><span class="imgHover"><img src="/img/bambooleaf-dish1.jpeg" width="300"/>
-                </span>
+                <li><span class="imgText"><a href="/img/bambooleaf-dish1.jpeg" target="_blank">Satay Chicken
+                        </a></span><span class="imgHover"><img src="/img/bambooleaf-dish1.jpeg" width="300" />
+                    </span>
                 </li>
                 <li>Steam prawn dumplings</li>
                 <li>S+P Squid</li>
@@ -96,7 +108,8 @@
     </div>
 
     <p class="text-center mt-4">
-        <a asp-controller="Bookings" asp-action="Create" asp-route-RestaurantId="1" class="booking btn btn-primary btn-lg">
+        <a asp-controller="Bookings" asp-action="Create" asp-route-RestaurantId="1"
+            class="booking btn btn-primary btn-lg">
             MAKE A BOOKING
         </a>
     </p>
@@ -110,7 +123,10 @@
                 25 Gouger Street Adelaide
             </p>
             <p>
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.042475471987!2d138.5957163759555!3d-34.93047167482853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0cf20ad3986db%3A0xeda99f65844623bf!2s25%20Gouger%20St%2C%20Adelaide%20SA%205000!5e0!3m2!1sen!2sau!4v1694063971831!5m2!1sen!2sau" width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.042475471987!2d138.5957163759555!3d-34.93047167482853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ab0cf20ad3986db%3A0xeda99f65844623bf!2s25%20Gouger%20St%2C%20Adelaide%20SA%205000!5e0!3m2!1sen!2sau!4v1694063971831!5m2!1sen!2sau"
+                    width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
 
             </p>
         </div>
@@ -123,17 +139,22 @@
         </div>
 
         <div>
+            <h4>Contact Details</h4>
+            <p>Email: BambooLeaf@SGV.com </p>
+            <p>Phone: 000000000000</p>
+        </div>
+
+        <div>
             <h3>
                 Sittings
             </h3>
             <p>
-                Lunchtime 12-2PM
+                Lunchtime 12PM - 2PM
                 <br/>
-                First dinner 5-7PM
+                First dinner 5PM - 7PM
                 <br/>
-                Second dinner 7-9PM
+                Second dinner 7PM - 9PM
             </p>
         </div>
     </div>
 </footer>
-

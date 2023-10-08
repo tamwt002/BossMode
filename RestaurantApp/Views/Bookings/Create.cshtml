@@ -2,7 +2,7 @@
 
 @{
     ViewData["Title"] = "Create";
-  
+
 
     string[] specialRequirements = {
         "Birthday",
@@ -16,9 +16,9 @@
 }
 
 
-<h1 class="text-center">Make A Booking</h1>
+<h1 class="text-center text-white">Make A Booking</h1>
 
-<hr />
+<hr class="text-white" />
 <form asp-action="Create">
     <div class="row justify-content-center py-4">
         <div class="col-md-6">
@@ -54,24 +54,24 @@
             <div class="mb-4">
                 <div class="row">
                     <div class="col-6">
-                        <label asp-for="FirstName" class="control-label">First Name</label>
+                        <label asp-for="FirstName" class="control-label text-white">First Name</label>
                         <input asp-for="FirstName" class="form-control" />
                         <span asp-validation-for="FirstName" class="text-danger"></span>
                     </div>
                     <div class="col-6">
-                        <label asp-for="LastName" class="control-label">Last Name</label>
+                        <label asp-for="LastName" class="control-label text-white">Last Name</label>
                         <input asp-for="LastName" class="form-control" />
                         <span asp-validation-for="LastName" class="text-danger"></span>
                     </div>
                 </div>
             </div>
             <div class="mb-4">
-                <label asp-for="Phone" class="control-label">Phone Number</label>
+                <label asp-for="Phone" class="control-label text-white">Phone Number</label>
                 <input asp-for="Phone" class="form-control" />
                 <span asp-validation-for="Phone" class="text-danger"></span>
             </div>
             <div class="mb-4">
-                <label asp-for="Address" class="control-label">Address</label>
+                <label asp-for="Address" class="control-label text-white">Address</label>
                 <input asp-for="Address" class="form-control" />
                 <span asp-validation-for="Address" class="text-danger"></span>
             </div>
@@ -86,7 +86,7 @@
                         <div class="col-6">
                             <div class="form-check">
                                 <input name="SpecialRequirementList" class="form-check-input" type="checkbox" value="@item" id="special-requirements-@i">
-                                <label class="form-check-label" for="special-requirements-@i">
+                                <label class="form-check-label text-white" for="special-requirements-@i">
                                     @item
                                 </label>
                             </div>
@@ -110,7 +110,7 @@
             </div>
 
             <div class="mb-4 d-none" id="banquet-control">
-                <label asp-for="Banquet" class="control-label">Banquet</label>
+                <label asp-for="Banquet" class="control-label text-white">Banquet</label>
                 <select asp-for="Banquet" class="form-control">
                 </select>
                 <span asp-validation-for="Banquet" class="text-danger"></span>
@@ -123,23 +123,23 @@
                 </h4>
 
                 <div class="mb-4">
-                   <h5>Booking Fee: $<span id="booking-fee"></span></h5>
+                   <h5 class="text-white">Booking Fee: $<span id="booking-fee"></span></h5>
                 </div>
 
                 <div class="mb-4">
-                    <label for="CardName" class="control-label">Cardholder Name</label>
+                    <label for="CardName" class="control-label text-white">Cardholder Name</label>
                     <input class="form-control" id="CardName" type="text" placeholder="John Smith">
                 </div>
 
                 <div class="mb-4">
-                    <label for="CardNo" class="control-label">Card Number</label>
+                    <label for="CardNo" class="control-label text-white">Card Number</label>
                     <input class="form-control" id="CardNo" type="tel" inputmode="numeric" pattern="[0-9\s]{13,19}" autocomplete="cc-number" maxlength="19" placeholder="xxxx xxxx xxxx xxxx">
                 </div>
 
                 <div class="mb-4">
                     <div class="row">
                         <div class="col-6">
-                            <label for="ExpireDate" class="control-label">Expire Date</label>
+                            <label for="ExpireDate" class="control-label text-white">Expire Date</label>
                             <input class="form-control" id="ExpireDate" type="text" placeholder="MM/YY" />
                         </div>
                         <div class="col-6">
@@ -153,34 +153,7 @@
         </div>
     </div>
 
-    <style>
-        h1 {
-            color: white;
-        }
 
-        .col-6 {
-            color: white;
-        }
-        .mb-4{
-            color:white;
-        }
-        body{
-            position: relative;
-            justify-items: center;
-            justify-content: center;
-            height: 100%;
-            background: #C04848; /* fallback for old browsers */
-            background: linear-gradient(#263A29, #263A29), url(/img/bg.jpg);
-            /* Chrome 10-25, Safari 5.1-6 */
-            background: linear-gradient(rgba(38, 58, 41, 0.65), rgba(38, 58, 41, 0.65)), url(/img/bg.jpg);
-            /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-            color: black; /* Set the text color to white */
-            background-size: cover;
-            background-repeat: no-repeat;
-
-        }
-
-    </style>
 </form>
 
 @section Scripts {
@@ -217,17 +190,17 @@
         // Date
         const restaurants = @Html.Raw(@ViewData["Restaurants"]);
 
-        function initDate() { 
+        function initDate() {
             const restaurant = restaurants.find(r => r.Id == restaurantId.value);
             const start = moment();
-            const range = [start.clone()];
+            const range = [];
             while (range.length < 10) {
                 const date = start.add(1, 'day').clone();
-                if (restaurant.OpeningDays.split(",").includes(date.week().toString())) {
+                if (restaurant.OpeningDays.split(",").includes(date.format('E'))) {
                     range.push(date)
                 }
             }
-            
+
             const dateSelect = document.querySelector('select[name=Date]');
             dateSelect.value = "";
             dateSelect.innerHTML = "";
@@ -244,7 +217,7 @@
             const timeRange = [];
             for (let i = 0; i < 48; i++) {
                 const time = startTime.add(0.5, 'hour').clone();
-                if (openingHours.includes(time.hour())) { 
+                if (openingHours.includes(time.hour())) {
                     timeRange.push(time);
                 }
             }
